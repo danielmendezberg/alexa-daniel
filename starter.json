@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-17-planner-fee",
+  "ops": [
+    { "op": "set", "coll": "vendors", "id": "steve-bar-productions", "rec": {
+      "name": "Steve Bar Productions", "category": "Planning and production", "status": "selected",
+      "quote": 60000, "currency": "ILS", "url": "",
+      "notes": "Wedding planner. Flat production fee of 60,000 NIS plus VAT covering the Welcome Party, Wedding and Shabbat Chatan. No markup or commission on vendor costs.",
+      "attachments": [], "updatedAt": "2026-12-17T21:00:00.000Z", "updatedBy": "Daniel" } },
+    { "op": "set", "coll": "costs", "id": "planner-production-fee", "rec": {
+      "description": "Production fee", "workstream": "Planning and production", "vendorId": "steve-bar-productions",
+      "estimate": 70000, "expected": 60000, "contracted": null, "currency": "ILS", "dueDate": "",
+      "notes": "Amounts exclude VAT. First quoted at 70,000 NIS plus VAT on the 28 Oct 2026 call; the agreement dated 16 Nov 2026 sets 60,000 NIS plus VAT. Schedule: 24,000 (40%) on signing, 18,000 (30%) three months after signing, 18,000 (30%) no later than three weeks before the event. The copy on file is signed by Daniel only, so the contracted amount is left blank until the countersigned copy arrives. No payment recorded: as of the 17 Dec 2026 call Steve was still to send bank details for the deposit.",
+      "payments": [], "attachments": [], "updatedAt": "2026-12-17T21:00:00.000Z", "updatedBy": "Daniel" } }
+  ]
+}

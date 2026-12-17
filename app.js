@@ -6,8 +6,8 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const COLLS = ['vendors', 'costs', 'milestones', 'decisions'];
 const TABS = ['overview', 'timeline', 'budget', 'decisions', 'vendors'];
 const DEFAULTS = {
-  weddingDate: '', dateConfirmed: false, reportingCurrency: 'USD', rates: {}, rateNote: '',
-  workstreams: ['Venues', 'Catering', 'Photography', 'Videography', 'Music', 'Design and build-out', 'Ceremony', 'Guests and travel'],
+  weddingDate: '', dateConfirmed: false, reportingCurrency: 'ILS', rates: {}, rateNote: '',
+  workstreams: ['Planning and production', 'Venues', 'Catering', 'Photography', 'Videography', 'Music', 'Design and build-out', 'Ceremony', 'Guests and travel'],
   people: ['Steve', 'Daniel', 'Alexa'],
 };
 const NOUN = { vendors: 'vendor', costs: 'budget line', milestones: 'timeline item', decisions: 'decision' };
@@ -235,7 +235,7 @@ function renderNotes() {
   const n = [];
   if (S.error) n.push(`<div class="note note--error"><div class="container note-in" role="alert">${esc(S.error)}</div></div>`);
   else if (S.slow && !loaded()) n.push(`<div class="note"><div class="container note-in" role="status">Still trying to reach the shared records. What you see may be out of date.</div></div>`);
-  if (!S.error && loaded() && !S.version) n.push(`<div class="note"><div class="container note-in"><span>The dashboard is empty. Load a set of clearly marked sample records to see how it works, or start adding your own.</span><button class="btn" type="button" data-load-samples>Load sample records</button></div></div>`);
+  if (!S.error && loaded() && !COLLS.some(c => list(c).some(r => r.sample)) && !S.settings) n.push(`<div class="note"><div class="container note-in"><span>The dashboard is empty. Load a set of clearly marked sample records to see how it works, or start adding your own.</span><button class="btn" type="button" data-load-samples>Load sample records</button></div></div>`);
   const samples = COLLS.reduce((t, c) => t + list(c).filter(r => r.sample).length, 0);
   if (samples) n.push(`<div class="note"><div class="container note-in"><span><strong>Sample data.</strong> ${samples} record${samples > 1 ? 's are' : ' is'} illustrative only, marked Sample. No real vendor, price or payment has been entered for them.</span>${S.canWrite ? '<button class="btn" type="button" data-clear-samples>Remove sample records</button>' : ''}</div></div>`);
   $('#notes').innerHTML = n.join('');
@@ -266,6 +266,7 @@ function apply(r) {
   S.version = r.version || '';
   for (const c of COLLS) S.data[c] = new Map(Object.entries(r.data?.[c] || {}).map(([id, rec]) => [id, { ...rec, id }]));
   S.settings = r.data?.settings?.main || null;
+  S.applied = r.data?.settings?.applied?.ids || [];
   for (const c of [...COLLS, 'settings']) S.ready[c] = true;
   S.error = null; S.slow = false; S.online = true;
   render();
@@ -525,12 +526,25 @@ function askName() {
   if (!dlg.open) dlg.showModal();
 }
 
+/* ---------- one-time starter records ---------- */
+// starter.json holds real records entered on the couple's behalf. Each batch is applied once,
+// then remembered, so later edits or deletions on the site are never overwritten.
+async function applyStarter() {
+  try {
+    const r = await fetch('./starter.json', { cache: 'no-store' }); if (!r.ok) return;
+    const batch = await r.json();
+    if (!batch?.id || S.applied.includes(batch.id)) return;
+    await send([...batch.ops, { op: 'set', coll: 'settings', id: 'applied', rec: { ids: [...S.applied, batch.id] } }]);
+  } catch {}
+}
+
 /* ---------- start ---------- */
 async function start() {
   try { S.me = localStorage.getItem('wd-name'); } catch {}
   route();
   const slowTimer = setTimeout(() => { if (!loaded()) { S.slow = true; render(); } }, 10000);
   await load(true); clearTimeout(slowTimer);
+  if (loaded()) await applyStarter();
   if (loaded() && !S.me) askName();
   document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
   addEventListener('focus', () => load());

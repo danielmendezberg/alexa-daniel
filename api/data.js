@@ -20,7 +20,7 @@ export async function POST(request) {
   for (const o of ops) {
     const okRec = o.op === 'delete' || (o.op === 'set' && o.rec && typeof o.rec === 'object' && !Array.isArray(o.rec));
     if (!COLLS.includes(o.coll) || !ID.test(o.id || '') || !okRec) return json({ error: 'Bad request.' }, 400);
-    if (o.coll === 'settings' && o.id !== 'main') return json({ error: 'Bad request.' }, 400);
+    if (o.coll === 'settings' && o.id !== 'main' && o.id !== 'applied') return json({ error: 'Bad request.' }, 400);
   }
   if (JSON.stringify(ops).length > 400_000) return json({ error: 'That change is too large.' }, 413);
   try { return json(await write(ops)); }
