@@ -1524,6 +1524,41 @@
      }
     }
    ]
+  },
+  {
+   "id": "2026-12-17-v4-shekels",
+   "ops": [
+    {
+     "op": "merge",
+     "coll": "costs",
+     "id": "wed-staging",
+     "rec": {
+      "notes": "Estimate from the 17 Dec call: Steve gave a rough range of 140,000 to 170,000 NIS and said he wasn't sure of it. Entered as the midpoint. May be shared with the other planner's event at the Tower of David.",
+      "updatedAt": "2026-12-17T21:50:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "merge",
+     "coll": "costs",
+     "id": "wed-venue",
+     "rec": {
+      "notes": "Tower of David. Steve said the first deposit for the chuppah contract is about 30,000 NIS (transcribed with a dollar sign, but he said straight after that everything is priced in shekels).",
+      "updatedAt": "2026-12-17T21:50:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "merge",
+     "coll": "decisions",
+     "id": "d-float-amount",
+     "rec": {
+      "options": "Steve floated about $50K on 17 Dec, said in dollars. Confirm with him.",
+      "updatedAt": "2026-12-17T21:50:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    }
+   ]
   }
  ]
 }
