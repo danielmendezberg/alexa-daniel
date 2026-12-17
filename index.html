@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daniel &amp; Alexa wedding dashboard</title>
+<meta name="description" content="Private planning dashboard for Daniel and Alexa's wedding: timeline, budget, decisions and vendors.">
+<meta name="claude:search" content="A private wedding planning dashboard with an overview and four tabs: timeline, budget, decisions and vendors. People add and edit milestones, costs, payments, vendor quotes and decisions, and the overview totals update from the same records. Cream ledger look with ruled tables. Also called a wedding planner tracker or wedding budget tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Grenze:wght@400;500&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="bar">
+  <div class="container bar-in">
+    <span class="mark">Daniel &amp; Alexa</span>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#overview">Overview</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#budget">Budget</a>
+      <a href="#decisions">Decisions</a>
+      <a href="#vendors">Vendors</a>
+    </nav>
+    <button class="btn btn--quiet" type="button" id="open-settings">Settings</button>
+  </div>
+</header>
+<div id="notes"></div>
+<main class="container" id="view" tabindex="-1">
+  <noscript><p>This dashboard needs JavaScript to load the shared records.</p></noscript>
+</main>
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-title"></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
