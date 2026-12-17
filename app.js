@@ -275,7 +275,7 @@ async function load(force) {
   if (!force && Date.now() - lastLoad < 15000) return;
   lastLoad = Date.now();
   try { apply(await api('/api/data?v=' + encodeURIComponent(S.version))); }
-  catch (e) { if (!loaded()) { S.error = 'The records could not be loaded. Check your connection and reload the page.'; render(); } }
+  catch (e) { if (!loaded()) { S.error = e.status === 503 ? 'Storage is not connected yet. In Vercel, add a private Blob store to this project, then redeploy.' : e.status === 500 ? 'The storage is connected but could not be read. Check the function logs in Vercel.' : 'The records could not be loaded. Check your connection and reload the page.'; render(); } }
 }
 async function send(ops) { apply(await api('/api/data', { method: 'POST', body: JSON.stringify({ ops }) })); }
 function stampRec(rec) { rec.updatedAt = new Date().toISOString(); rec.updatedBy = S.me || null; return rec; }
