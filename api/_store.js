@@ -24,7 +24,7 @@ async function getJson(path) {
   return JSON.parse(await new Response(r.stream).text());
 }
 function applyOps(data, ops) {
-  for (const o of ops) { if (o.op === 'delete') delete data[o.coll][o.id]; else data[o.coll][o.id] = o.rec; }
+  for (const o of ops) { if (o.op === 'delete') delete data[o.coll][o.id]; else if (o.op === 'merge') data[o.coll][o.id] = { ...(data[o.coll][o.id] || {}), ...o.rec }; else data[o.coll][o.id] = o.rec; }
   return data;
 }
 const versionOf = ({ ops, snaps }) => [ops.at(-1), snaps.at(-1)].filter(Boolean).map(base).sort().at(-1) || '';

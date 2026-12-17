@@ -92,6 +92,7 @@ a.plain { text-decoration-color: var(--color-rule); transition: color var(--dur-
 .ledger--done .row { color: var(--color-ink-2); }
 .c-timeline { --cols: minmax(0, 2.4fr) minmax(0, 0.8fr) 7.5rem 8.5rem; }
 .c-budget { --cols: minmax(0, 2fr) repeat(5, minmax(0, 1fr)) 6.5rem; }
+.c-budget.has-usd { --cols: minmax(0, 1.8fr) repeat(6, minmax(0, 1fr)) 6.5rem; }
 .c-decisions { --cols: minmax(0, 2.6fr) minmax(0, 1fr) 7.5rem minmax(0, 0.9fr) 6.5rem; }
 .c-vendors { --cols: minmax(0, 1.5fr) 7.5rem minmax(0, 2fr) minmax(0, 1.2fr) 9rem; }
 .c-brief { --cols: minmax(0, 1fr) auto; }

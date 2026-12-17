@@ -1,15 +1,1078 @@
 {
-  "id": "2026-12-17-planner-fee",
-  "ops": [
-    { "op": "set", "coll": "vendors", "id": "steve-bar-productions", "rec": {
-      "name": "Steve Bar Productions", "category": "Planning and production", "status": "selected",
-      "quote": 60000, "currency": "ILS", "url": "",
-      "notes": "Wedding planner. Flat production fee of 60,000 NIS plus VAT covering the Welcome Party, Wedding and Shabbat Chatan. No markup or commission on vendor costs.",
-      "attachments": [], "updatedAt": "2026-12-17T21:00:00.000Z", "updatedBy": "Daniel" } },
-    { "op": "set", "coll": "costs", "id": "planner-production-fee", "rec": {
-      "description": "Production fee", "workstream": "Planning and production", "vendorId": "steve-bar-productions",
-      "estimate": 70000, "expected": 60000, "contracted": null, "currency": "ILS", "dueDate": "",
-      "notes": "Amounts exclude VAT. First quoted at 70,000 NIS plus VAT on the 28 Oct 2026 call; the agreement dated 16 Nov 2026 sets 60,000 NIS plus VAT. Schedule: 24,000 (40%) on signing, 18,000 (30%) three months after signing, 18,000 (30%) no later than three weeks before the event. The copy on file is signed by Daniel only, so the contracted amount is left blank until the countersigned copy arrives. No payment recorded: as of the 17 Dec 2026 call Steve was still to send bank details for the deposit.",
-      "payments": [], "attachments": [], "updatedAt": "2026-12-17T21:00:00.000Z", "updatedBy": "Daniel" } }
-  ]
+ "batches": [
+  {
+   "id": "2026-12-17-v2-call-notes",
+   "ops": [
+    {
+     "op": "merge",
+     "coll": "settings",
+     "id": "main",
+     "rec": {
+      "reportingCurrency": "ILS",
+      "rates": {
+       "USD": 3.333,
+       "EUR": 3.5934
+      },
+      "rateNote": "Rates from exchange-rates.org on 17 Dec 2026. Update before relying on the US dollar figures.",
+      "workstreams": [
+       "Planning and production",
+       "Venues",
+       "Catering",
+       "Wine and bar",
+       "Wait staff",
+       "Photography",
+       "Videography",
+       "Hair and makeup",
+       "Music",
+       "Design and build-out",
+       "Staging, sound and light",
+       "Guests and travel"
+      ],
+      "events": [
+       "Wedding",
+       "Shabbat dinner",
+       "Beach party",
+       "All events"
+      ],
+      "people": [
+       "Steve",
+       "Sapir",
+       "Daniel",
+       "Alexa"
+      ]
+     }
+    },
+    {
+     "op": "set",
+     "coll": "vendors",
+     "id": "steve-bar-productions",
+     "rec": {
+      "name": "Steve Bar Productions",
+      "category": "Planning and production",
+      "status": "selected",
+      "quote": 60000,
+      "currency": "ILS",
+      "url": "",
+      "notes": "Planner and producer (Steve Bar, with Sapir). Flat fee of 60,000 NIS plus VAT, no markup or commission on vendor costs. Agreement dated 16 Nov 2026.",
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:15:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "vendors",
+     "id": "tower-of-david",
+     "rec": {
+      "name": "Tower of David",
+      "category": "Venues",
+      "status": "selected",
+      "quote": null,
+      "currency": "ILS",
+      "url": "",
+      "notes": "Wedding venue: chuppah, and dinner if Steve can make it work. Steve says the chuppah contract is ready to sign now and can be upgraded to a full event later. Steve said on 28 Oct that the venue raised its 2027 rent by about 20%.",
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:15:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "vendors",
+     "id": "zedekiahs-cave",
+     "rec": {
+      "name": "Zedekiah's Cave (Solomon's Quarry)",
+      "category": "Venues",
+      "status": "selected",
+      "quote": null,
+      "currency": "ILS",
+      "url": "",
+      "notes": "Party venue. Steve expected the cave contract by Sunday 20 Dec 2026.",
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:15:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "vendors",
+     "id": "the-norman",
+     "rec": {
+      "name": "The Norman",
+      "category": "Venues",
+      "status": "selected",
+      "quote": null,
+      "currency": "ILS",
+      "url": "",
+      "notes": "Friday night Shabbat dinner.",
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:15:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "vendors",
+     "id": "photo-team-sapir",
+     "rec": {
+      "name": "Photography team of two (Sapir's option)",
+      "category": "Photography",
+      "status": "considering",
+      "quote": 8500,
+      "currency": "EUR",
+      "url": "",
+      "notes": "Team Sapir proposed, with Vogue-featured work. Quote includes travel. Steve rates the price as good; Israeli top photographers run about 20,000 to 26,000 NIS. You asked to see more options and full galleries before deciding.",
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:15:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "vendors",
+     "id": "sahar-maloul",
+     "rec": {
+      "name": "Sahar Maloul",
+      "category": "Photography",
+      "status": "considering",
+      "quote": null,
+      "currency": "ILS",
+      "url": "",
+      "notes": "Local photographer Sapir mentioned as an alternative. Steve and Sapir see him as a level below the team above. No quote yet.",
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:15:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "vendors",
+     "id": "dima-video",
+     "rec": {
+      "name": "Dima (video team)",
+      "category": "Videography",
+      "status": "considering",
+      "quote": 10000,
+      "currency": "USD",
+      "url": "",
+      "notes": "International team, Europe-based. Epic, vintage-style edits. Sapir negotiated to 10,000. Available for your date. Intro call to schedule from their shared calendar.",
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:15:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "vendors",
+     "id": "gilad-video",
+     "rec": {
+      "name": "Gilad",
+      "category": "Videography",
+      "status": "considering",
+      "quote": null,
+      "currency": "ILS",
+      "url": "",
+      "notes": "Videographer Steve and Sapir proposed first. You weren't sure from what you'd seen. No quote recorded.",
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:15:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "vendors",
+     "id": "miriam-shai",
+     "rec": {
+      "name": "Miriam Shai",
+      "category": "Hair and makeup",
+      "status": "selected",
+      "quote": null,
+      "currency": "ILS",
+      "url": "",
+      "notes": "Makeup. Recommended by Sapir; agreed on the 17 Dec call. Special rate with no hourly extras, price to come.",
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:15:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "vendors",
+     "id": "yogev-hair",
+     "rec": {
+      "name": "Yogev (hair)",
+      "category": "Hair and makeup",
+      "status": "selected",
+      "quote": null,
+      "currency": "ILS",
+      "url": "",
+      "notes": "Hair, recommended by Miriam; agreed on the 17 Dec call. Name as heard on the call, spelling to confirm. Price to come.",
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:15:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "vendors",
+     "id": "gallo-dj",
+     "rec": {
+      "name": "Gallo (DJ)",
+      "category": "Music",
+      "status": "considering",
+      "quote": null,
+      "currency": "ILS",
+      "url": "",
+      "notes": "Steve's pick, one of the top DJs, moving another booking to free your Thursday. You'd like a set closer to the old-music-mixed-with-Israeli style you heard at Emesh. Name as heard on the call.",
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:15:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "vendors",
+     "id": "nadav-spielman-dj",
+     "rec": {
+      "name": "Nadav Spielman (DJ)",
+      "category": "Music",
+      "status": "considering",
+      "quote": null,
+      "currency": "ILS",
+      "url": "",
+      "notes": "Steve offered to check his availability as an alternative.",
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:15:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "vendors",
+     "id": "dudu-paris-dj",
+     "rec": {
+      "name": "Dudu Paris (DJ)",
+      "category": "Music",
+      "status": "not-selected",
+      "quote": null,
+      "currency": "ILS",
+      "url": "",
+      "notes": "Steve's favourite to work with, but not available.",
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:15:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "costs",
+     "id": "planner-production-fee",
+     "rec": {
+      "description": "Production fee",
+      "event": "All events",
+      "workstream": "Planning and production",
+      "vendorId": "steve-bar-productions",
+      "estimate": 70000,
+      "expected": 60000,
+      "contracted": null,
+      "currency": "ILS",
+      "dueDate": "",
+      "notes": "Amounts exclude VAT. First quoted at 70,000 NIS plus VAT on the 28 Oct call; the agreement dated 16 Nov 2026 sets 60,000 NIS plus VAT. Schedule: 24,000 (40%) on signing, 18,000 (30%) three months after signing, 18,000 (30%) no later than three weeks before the event. The copy on file is signed by Daniel only, so the contracted amount is blank until the countersigned copy arrives. No payment recorded yet: as of 17 Dec Steve was still to send bank details.",
+      "payments": [],
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:15:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "costs",
+     "id": "wed-venue",
+     "rec": {
+      "description": "Wedding venue",
+      "event": "Wedding",
+      "workstream": "Venues",
+      "vendorId": "tower-of-david",
+      "estimate": null,
+      "expected": null,
+      "contracted": null,
+      "currency": "ILS",
+      "dueDate": "",
+      "notes": "Tower of David. Steve mentioned a first deposit of about 30K for the chuppah contract; he said it in dollars and then said everything is priced in shekels, so confirm the currency.",
+      "payments": [],
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:15:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "costs",
+     "id": "wed-party-venue",
+     "rec": {
+      "description": "Party venue",
+      "event": "Wedding",
+      "workstream": "Venues",
+      "vendorId": "zedekiahs-cave",
+      "estimate": null,
+      "expected": null,
+      "contracted": null,
+      "currency": "ILS",
+      "dueDate": "",
+      "notes": "Zedekiah's Cave. Contract expected from Steve.",
+      "payments": [],
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:15:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "costs",
+     "id": "wed-catering",
+     "rec": {
+      "description": "Catering",
+      "event": "Wedding",
+      "workstream": "Catering",
+      "vendorId": "",
+      "estimate": null,
+      "expected": null,
+      "contracted": null,
+      "currency": "ILS",
+      "dueDate": "",
+      "notes": "Fully kosher with rabbinic supervision, no in-between.",
+      "payments": [],
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:15:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "costs",
+     "id": "wed-wine",
+     "rec": {
+      "description": "Wine and alcohol",
+      "event": "Wedding",
+      "workstream": "Wine and bar",
+      "vendorId": "",
+      "estimate": null,
+      "expected": null,
+      "contracted": null,
+      "currency": "ILS",
+      "dueDate": "",
+      "notes": "",
+      "payments": [],
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:15:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "costs",
+     "id": "wed-staff",
+     "rec": {
+      "description": "Wait staff",
+      "event": "Wedding",
+      "workstream": "Wait staff",
+      "vendorId": "",
+      "estimate": null,
+      "expected": null,
+      "contracted": null,
+      "currency": "ILS",
+      "dueDate": "",
+      "notes": "Event-day staffing is quoted separately by Steve under the agreement, and billable only against a quote you approve.",
+      "payments": [],
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:15:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "costs",
+     "id": "wed-photo",
+     "rec": {
+      "description": "Photographer",
+      "event": "Wedding",
+      "workstream": "Photography",
+      "vendorId": "",
+      "estimate": null,
+      "expected": null,
+      "contracted": null,
+      "currency": "ILS",
+      "dueDate": "",
+      "notes": "Not yet chosen. See Vendors for the options and quotes.",
+      "payments": [],
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:15:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "costs",
+     "id": "wed-video",
+     "rec": {
+      "description": "Videographer",
+      "event": "Wedding",
+      "workstream": "Videography",
+      "vendorId": "",
+      "estimate": null,
+      "expected": null,
+      "contracted": null,
+      "currency": "ILS",
+      "dueDate": "",
+      "notes": "Not yet chosen. See Vendors for the options and quotes.",
+      "payments": [],
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:15:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "costs",
+     "id": "wed-hair-makeup",
+     "rec": {
+      "description": "Hair and makeup",
+      "event": "Wedding",
+      "workstream": "Hair and makeup",
+      "vendorId": "",
+      "estimate": null,
+      "expected": null,
+      "contracted": null,
+      "currency": "ILS",
+      "dueDate": "",
+      "notes": "Miriam Shai (makeup) and Yogev (hair). Booking deposit is a few hundred shekels, per Steve.",
+      "payments": [],
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:15:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "costs",
+     "id": "wed-dj",
+     "rec": {
+      "description": "DJ",
+      "event": "Wedding",
+      "workstream": "Music",
+      "vendorId": "",
+      "estimate": null,
+      "expected": null,
+      "contracted": null,
+      "currency": "ILS",
+      "dueDate": "",
+      "notes": "Not yet chosen.",
+      "payments": [],
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:15:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "costs",
+     "id": "wed-band",
+     "rec": {
+      "description": "Band or live music",
+      "event": "Wedding",
+      "workstream": "Music",
+      "vendorId": "",
+      "estimate": null,
+      "expected": null,
+      "contracted": null,
+      "currency": "ILS",
+      "dueDate": "",
+      "notes": "Steve suggested a band for the cave, and on 28 Oct floated a small orchestra with an electronic DJ.",
+      "payments": [],
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:15:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "costs",
+     "id": "wed-design",
+     "rec": {
+      "description": "Design, florals and build-out",
+      "event": "Wedding",
+      "workstream": "Design and build-out",
+      "vendorId": "",
+      "estimate": null,
+      "expected": null,
+      "contracted": null,
+      "currency": "ILS",
+      "dueDate": "",
+      "notes": "",
+      "payments": [],
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:15:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "costs",
+     "id": "wed-staging",
+     "rec": {
+      "description": "Staging",
+      "event": "Wedding",
+      "workstream": "Staging, sound and light",
+      "vendorId": "",
+      "estimate": null,
+      "expected": null,
+      "contracted": null,
+      "currency": "ILS",
+      "dueDate": "",
+      "notes": "Steve's rough range on 17 Dec was 140K to 170K, currency not stated, and he wasn't sure of it. May be shared with the other planner's event at the Tower of David.",
+      "payments": [],
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:15:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "costs",
+     "id": "wed-sound-light",
+     "rec": {
+      "description": "Sound and lighting",
+      "event": "Wedding",
+      "workstream": "Staging, sound and light",
+      "vendorId": "",
+      "estimate": null,
+      "expected": null,
+      "contracted": null,
+      "currency": "ILS",
+      "dueDate": "",
+      "notes": "",
+      "payments": [],
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:15:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "costs",
+     "id": "wed-shuttles",
+     "rec": {
+      "description": "Guest shuttles",
+      "event": "Wedding",
+      "workstream": "Guests and travel",
+      "vendorId": "",
+      "estimate": null,
+      "expected": null,
+      "contracted": null,
+      "currency": "ILS",
+      "dueDate": "",
+      "notes": "Vans between hotels and venues.",
+      "payments": [],
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:15:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "costs",
+     "id": "shabbat-dinner",
+     "rec": {
+      "description": "Shabbat dinner",
+      "event": "Shabbat dinner",
+      "workstream": "Catering",
+      "vendorId": "the-norman",
+      "estimate": null,
+      "expected": null,
+      "contracted": null,
+      "currency": "ILS",
+      "dueDate": "",
+      "notes": "Friday night dinner at The Norman.",
+      "payments": [],
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:15:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "costs",
+     "id": "shabbat-wine",
+     "rec": {
+      "description": "Wine",
+      "event": "Shabbat dinner",
+      "workstream": "Wine and bar",
+      "vendorId": "",
+      "estimate": null,
+      "expected": null,
+      "contracted": null,
+      "currency": "ILS",
+      "dueDate": "",
+      "notes": "",
+      "payments": [],
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:15:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "costs",
+     "id": "shabbat-design",
+     "rec": {
+      "description": "Design and florals",
+      "event": "Shabbat dinner",
+      "workstream": "Design and build-out",
+      "vendorId": "",
+      "estimate": null,
+      "expected": null,
+      "contracted": null,
+      "currency": "ILS",
+      "dueDate": "",
+      "notes": "",
+      "payments": [],
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:15:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "costs",
+     "id": "beach-venue",
+     "rec": {
+      "description": "Beach venue",
+      "event": "Beach party",
+      "workstream": "Venues",
+      "vendorId": "",
+      "estimate": null,
+      "expected": null,
+      "contracted": null,
+      "currency": "ILS",
+      "dueDate": "",
+      "notes": "",
+      "payments": [],
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:15:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "costs",
+     "id": "beach-food",
+     "rec": {
+      "description": "Food and drinks",
+      "event": "Beach party",
+      "workstream": "Catering",
+      "vendorId": "",
+      "estimate": null,
+      "expected": null,
+      "contracted": null,
+      "currency": "ILS",
+      "dueDate": "",
+      "notes": "",
+      "payments": [],
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:15:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "costs",
+     "id": "beach-dj",
+     "rec": {
+      "description": "DJ",
+      "event": "Beach party",
+      "workstream": "Music",
+      "vendorId": "",
+      "estimate": null,
+      "expected": null,
+      "contracted": null,
+      "currency": "ILS",
+      "dueDate": "",
+      "notes": "",
+      "payments": [],
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:15:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "costs",
+     "id": "beach-setup",
+     "rec": {
+      "description": "Setup and rentals",
+      "event": "Beach party",
+      "workstream": "Design and build-out",
+      "vendorId": "",
+      "estimate": null,
+      "expected": null,
+      "contracted": null,
+      "currency": "ILS",
+      "dueDate": "",
+      "notes": "",
+      "payments": [],
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:15:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "milestones",
+     "id": "m-cave-contract",
+     "rec": {
+      "title": "Receive the cave contract",
+      "kind": "Milestone",
+      "workstream": "Venues",
+      "owner": "Steve",
+      "due": "2026-12-20",
+      "status": "in-progress",
+      "vendorId": "zedekiahs-cave",
+      "notes": "Steve expected it by Sunday.",
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:15:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "milestones",
+     "id": "m-tod-contract",
+     "rec": {
+      "title": "Sign the Tower of David chuppah contract",
+      "kind": "Milestone",
+      "workstream": "Venues",
+      "owner": "Daniel",
+      "due": "",
+      "status": "not-started",
+      "vendorId": "tower-of-david",
+      "notes": "Steve's advice on 17 Dec: sign the chuppah contract now to hold the date, and upgrade it later if dinner moves there. Sapir to send it.",
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:15:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "milestones",
+     "id": "m-planner-deposit",
+     "rec": {
+      "title": "Pay Steve's deposit (24,000 NIS plus VAT)",
+      "kind": "Milestone",
+      "workstream": "Planning and production",
+      "owner": "Daniel",
+      "due": "",
+      "status": "not-started",
+      "vendorId": "steve-bar-productions",
+      "notes": "Due on signing under the agreement. Waiting on Steve's bank details.",
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:15:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "milestones",
+     "id": "m-planner-second",
+     "rec": {
+      "title": "Steve's second instalment (18,000 NIS plus VAT)",
+      "kind": "Milestone",
+      "workstream": "Planning and production",
+      "owner": "Daniel",
+      "due": "2027-02-16",
+      "status": "not-started",
+      "vendorId": "steve-bar-productions",
+      "notes": "Three months after signing. Date assumes signing on 16 Nov 2026; adjust once Steve countersigns.",
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:15:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "milestones",
+     "id": "m-planner-final",
+     "rec": {
+      "title": "Steve's final instalment (18,000 NIS plus VAT)",
+      "kind": "Milestone",
+      "workstream": "Planning and production",
+      "owner": "Daniel",
+      "due": "",
+      "status": "not-started",
+      "vendorId": "steve-bar-productions",
+      "notes": "No later than three weeks before the wedding. Set the date once the wedding date is confirmed.",
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:15:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "milestones",
+     "id": "m-cancel-cutoff",
+     "rec": {
+      "title": "Last day to cancel Steve for the deposit only",
+      "kind": "Milestone",
+      "workstream": "Planning and production",
+      "owner": "Daniel",
+      "due": "",
+      "status": "not-started",
+      "vendorId": "",
+      "notes": "Six months before the wedding. After that the full fee is due if you cancel. Set the date once the wedding date is confirmed.",
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:15:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "milestones",
+     "id": "m-dima-call",
+     "rec": {
+      "title": "Intro call with Dima's video team",
+      "kind": "Call",
+      "workstream": "Videography",
+      "owner": "Sapir",
+      "due": "",
+      "status": "in-progress",
+      "vendorId": "dima-video",
+      "notes": "Book through their shared calendar. Steve wants to check their English is fluent.",
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:15:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "milestones",
+     "id": "m-book-beauty",
+     "rec": {
+      "title": "Book hair and makeup",
+      "kind": "Milestone",
+      "workstream": "Hair and makeup",
+      "owner": "Sapir",
+      "due": "",
+      "status": "in-progress",
+      "vendorId": "",
+      "notes": "Agreed on 17 Dec: Miriam Shai and Yogev.",
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:15:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "milestones",
+     "id": "m-small-float",
+     "rec": {
+      "title": "Send Steve the float for small-vendor deposits",
+      "kind": "Milestone",
+      "workstream": "Planning and production",
+      "owner": "Daniel",
+      "due": "",
+      "status": "not-started",
+      "vendorId": "",
+      "notes": "Steve suggested one upfront amount instead of many small wires; you agreed in principle on 17 Dec. Amount to agree.",
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:15:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "milestones",
+     "id": "m-events-scope",
+     "rec": {
+      "title": "Confirm the three events with Steve",
+      "kind": "Milestone",
+      "workstream": "Planning and production",
+      "owner": "Daniel",
+      "due": "",
+      "status": "not-started",
+      "vendorId": "",
+      "notes": "The agreement covers a Welcome Party, the Wedding and a Shabbat Chatan. The plan is now the Wedding, Shabbat dinner at The Norman and a beach party. Confirm the fee covers these three.",
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:15:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "decisions",
+     "id": "d-dinner-location",
+     "rec": {
+      "decision": "Dinner at the Tower of David or in the cave",
+      "workstream": "Venues",
+      "deadline": "",
+      "options": "Your preference: chuppah and dinner at the Tower of David, then the party in the cave. Fallback: chuppah at the Tower of David, dinner and party in the cave.",
+      "recommendation": "Steve is pursuing your preference. It depends on the other planner's event that day (staging, crew, clearing out by 11pm); he'll report back after meeting her and the technical producer.",
+      "makers": [
+       "Daniel",
+       "Alexa"
+      ],
+      "vendorId": "tower-of-david",
+      "costId": "wed-venue",
+      "status": "open",
+      "result": "",
+      "resultDate": "",
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:15:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "decisions",
+     "id": "d-photographer",
+     "rec": {
+      "decision": "Choose a photographer",
+      "workstream": "Photography",
+      "deadline": "",
+      "options": "Sapir's team of two at 8,500 EUR including travel, or other options you asked to see (Sahar Maloul as a local alternative).",
+      "recommendation": "Steve and Sapir recommend the team of two. Review full galleries, not just highlights.",
+      "makers": [
+       "Daniel",
+       "Alexa"
+      ],
+      "vendorId": "photo-team-sapir",
+      "costId": "wed-photo",
+      "status": "open",
+      "result": "",
+      "resultDate": "",
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:15:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "decisions",
+     "id": "d-videographer",
+     "rec": {
+      "decision": "Choose a videographer",
+      "workstream": "Videography",
+      "deadline": "",
+      "options": "Dima's team at 10,000 USD, or Gilad.",
+      "recommendation": "Decide after the intro call with Dima's team.",
+      "makers": [
+       "Daniel",
+       "Alexa"
+      ],
+      "vendorId": "dima-video",
+      "costId": "wed-video",
+      "status": "open",
+      "result": "",
+      "resultDate": "",
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:15:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "decisions",
+     "id": "d-dj",
+     "rec": {
+      "decision": "Choose a DJ",
+      "workstream": "Music",
+      "deadline": "",
+      "options": "Gallo, Steve's pick, or an alternative such as Nadav Spielman if available.",
+      "recommendation": "Steve recommends Gallo and says he can play the style you want.",
+      "makers": [
+       "Daniel",
+       "Alexa"
+      ],
+      "vendorId": "gallo-dj",
+      "costId": "wed-dj",
+      "status": "open",
+      "result": "",
+      "resultDate": "",
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:15:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "decisions",
+     "id": "d-beach-timing",
+     "rec": {
+      "decision": "When is the beach party?",
+      "workstream": "Guests and travel",
+      "deadline": "",
+      "options": "Planned for Saturday during the day. That falls on Shabbat; options include after Shabbat on Saturday night, or Sunday.",
+      "recommendation": "",
+      "makers": [
+       "Daniel",
+       "Alexa"
+      ],
+      "vendorId": "",
+      "costId": "beach-venue",
+      "status": "open",
+      "result": "",
+      "resultDate": "",
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:15:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "decisions",
+     "id": "d-float-amount",
+     "rec": {
+      "decision": "How much to send Steve for small-vendor deposits",
+      "workstream": "Planning and production",
+      "deadline": "",
+      "options": "Steve floated a figure around 50K on 17 Dec (said in dollars; confirm the currency).",
+      "recommendation": "",
+      "makers": [
+       "Daniel"
+      ],
+      "vendorId": "",
+      "costId": "",
+      "status": "open",
+      "result": "",
+      "resultDate": "",
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:15:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "decisions",
+     "id": "d-beauty",
+     "rec": {
+      "decision": "Hair and makeup team",
+      "workstream": "Hair and makeup",
+      "deadline": "",
+      "options": "Miriam Shai and Yogev, Adir (available, less engaged), Ron (booked).",
+      "recommendation": "Sapir recommended Miriam Shai and Yogev.",
+      "makers": [
+       "Daniel",
+       "Alexa"
+      ],
+      "vendorId": "miriam-shai",
+      "costId": "wed-hair-makeup",
+      "status": "approved",
+      "result": "Miriam Shai for makeup and Yogev for hair, agreed on the 17 Dec call.",
+      "resultDate": "2026-12-17",
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:15:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    }
+   ]
+  }
+ ]
 }

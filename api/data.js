@@ -18,7 +18,7 @@ export async function POST(request) {
   const ops = body?.ops;
   if (!Array.isArray(ops) || !ops.length || ops.length > 200) return json({ error: 'Bad request.' }, 400);
   for (const o of ops) {
-    const okRec = o.op === 'delete' || (o.op === 'set' && o.rec && typeof o.rec === 'object' && !Array.isArray(o.rec));
+    const okRec = o.op === 'delete' || ((o.op === 'set' || o.op === 'merge') && o.rec && typeof o.rec === 'object' && !Array.isArray(o.rec));
     if (!COLLS.includes(o.coll) || !ID.test(o.id || '') || !okRec) return json({ error: 'Bad request.' }, 400);
     if (o.coll === 'settings' && o.id !== 'main' && o.id !== 'applied') return json({ error: 'Bad request.' }, 400);
   }

@@ -6,9 +6,10 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const COLLS = ['vendors', 'costs', 'milestones', 'decisions'];
 const TABS = ['overview', 'timeline', 'budget', 'decisions', 'vendors'];
 const DEFAULTS = {
-  weddingDate: '', dateConfirmed: false, reportingCurrency: 'ILS', rates: {}, rateNote: '',
-  workstreams: ['Planning and production', 'Venues', 'Catering', 'Photography', 'Videography', 'Music', 'Design and build-out', 'Ceremony', 'Guests and travel'],
-  people: ['Steve', 'Daniel', 'Alexa'],
+  weddingDate: '', dateConfirmed: false, reportingCurrency: 'ILS', rates: { USD: 3.333, EUR: 3.5934 }, rateNote: '',
+  workstreams: ['Planning and production', 'Venues', 'Catering', 'Wine and bar', 'Wait staff', 'Photography', 'Videography', 'Hair and makeup', 'Music', 'Design and build-out', 'Staging, sound and light', 'Guests and travel'],
+  events: ['Wedding', 'Shabbat dinner', 'Beach party', 'All events'],
+  people: ['Steve', 'Sapir', 'Daniel', 'Alexa'],
 };
 const NOUN = { vendors: 'vendor', costs: 'budget line', milestones: 'timeline item', decisions: 'decision' };
 const M_STATUS = [['not-started', 'Not started'], ['in-progress', 'In progress'], ['complete', 'Complete']];
@@ -44,14 +45,25 @@ const byDate = k => (a, b) => (a[k] || '9999').localeCompare(b[k] || '9999');
 const safeUrl = u => /^https:\/\//i.test(u || '') ? u : '';
 const uid = () => Math.random().toString(36).slice(2, 10);
 
-// Convert an amount into the reporting currency. rates[c] = units of c per 1 unit of the reporting currency.
+// Convert an amount into the reporting currency. rates[c] = how many reporting-currency units one unit of c is worth (1 USD = 3.333 ILS).
 function conv(n, c) {
   const st = settings(); c = cur(c);
   if (n == null) return 0;
   if (c === st.reportingCurrency) return n;
   const r = Number(st.rates?.[c]);
-  return r > 0 ? n / r : null;
+  return r > 0 ? n * r : null;
 }
+// Estimated US dollars for an amount, for the USD column. null when no rate is set.
+function usd(n, c) {
+  if (n == null) return null;
+  const st = settings(), v = conv(n, c);
+  if (v == null) return null;
+  if (st.reportingCurrency === 'USD') return v;
+  const r = Number(st.rates?.USD);
+  return r > 0 ? v / r : null;
+}
+const usdText = (n, c) => { const v = usd(n, c); return v == null ? '' : money(v, 'USD'); };
+const priced = c => c.estimate != null || c.expected != null || c.contracted != null;
 function costCalc(c) {
   const paid = (c.payments || []).reduce((t, p) => t + (num(p.amount) || 0), 0);
   const kind = c.contracted != null ? 'contracted' : c.expected != null ? 'expected' : 'estimate';
@@ -59,7 +71,7 @@ function costCalc(c) {
   return { paid, kind, basis, balance: basis - paid };
 }
 function totals(costs = list('costs')) {
-  const t = { original: 0, forecast: 0, contracted: 0, paid: 0, remContracted: 0, missing: new Set() };
+  const t = { original: 0, forecast: 0, contracted: 0, paid: 0, remContracted: 0, missing: new Set(), unpriced: costs.filter(c => !priced(c)).length };
   const add = (k, n, c) => { const v = conv(n, c); if (v == null) t.missing.add(cur(c)); else t[k] += v; };
   for (const c of costs) {
     const k = costCalc(c);
@@ -89,6 +101,15 @@ function groupBy(rows, key) {
   for (const r of rows) { const k = r[key] || 'No workstream'; if (!g.has(k)) g.set(k, []); g.get(k).push(r); }
   return [...g.entries()].sort((a, b) => { const i = order.indexOf(a[0]), j = order.indexOf(b[0]); return (i < 0 ? 99 : i) - (j < 0 ? 99 : j) || a[0].localeCompare(b[0]); });
 }
+function groupByEvent(rows) {
+  const order = settings().events || [], ws = settings().workstreams, g = new Map();
+  for (const r of rows) { const k = r.event || 'No event set'; if (!g.has(k)) g.set(k, []); g.get(k).push(r); }
+  const rank = (list, v) => { const i = list.indexOf(v); return i < 0 ? 99 : i; };
+  for (const items of g.values()) items.sort((a, b) => rank(ws, a.workstream) - rank(ws, b.workstream));
+  return [...g.entries()].sort((a, b) => rank(order, a[0]) - rank(order, b[0]) || a[0].localeCompare(b[0]));
+}
+const usdSmall = (n, R) => R === 'USD' || !n ? '' : (v => v ? `<small>About ${esc(v)}</small>` : '')(usdText(n, R));
+const unpricedNote = t => t.unpriced ? `<small>${t.unpriced} line${t.unpriced > 1 ? 's' : ''} not yet priced</small>` : '';
 const loaded = () => COLLS.every(c => S.ready[c]) && S.ready.settings;
 const skeleton = () => `<div class="ledger" aria-busy="true" aria-label="Loading records">${'<div class="skel"></div>'.repeat(6)}</div>`;
 const empty = (text, coll, btn) => `<div class="empty"><p>${esc(text)}</p>${addBtn(coll, btn)}</div>`;
@@ -111,13 +132,13 @@ function viewOverview() {
   }
   const miss = t.missing.size ? `<small class="over">Excludes ${esc([...t.missing].join(', '))}: no exchange rate set</small>` : '';
   return `
-  <div class="view-head"><div><h1>Overview</h1><p>Ceremony at the Tower of David, dinner at Zedekiah's Cave. Totals in ${esc(R)}.</p></div></div>
+  <div class="view-head"><div><h1>Overview</h1><p>Wedding at the Tower of David and Zedekiah's Cave, Shabbat dinner at The Norman, then a beach party. Totals in ${esc(R)}${R !== 'USD' ? ' with US dollar estimates' : ''}.</p></div></div>
   <dl class="figures" style="--n:5">
     <div class="fig fig--lead"><dt>Wedding</dt>${count}</div>
     <div class="fig"><dt>Milestones complete</dt><dd>${done} of ${ms.length}</dd><div class="meter" role="img" aria-label="${done} of ${ms.length} complete"><i style="transform:scaleX(${ms.length ? done / ms.length : 0})"></i></div></div>
-    <div class="fig"><dt>Projected total cost</dt><dd>${money(t.forecast, R)}</dd>${miss}</div>
-    <div class="fig"><dt>Paid to date</dt><dd>${money(t.paid, R)}</dd></div>
-    <div class="fig"><dt>Remaining to pay</dt><dd>${money(t.remaining, R)}</dd><small>Projected total less payments made</small></div>
+    <div class="fig"><dt>Projected total cost</dt><dd>${money(t.forecast, R)}</dd>${usdSmall(t.forecast, R)}${unpricedNote(t)}${miss}</div>
+    <div class="fig"><dt>Paid to date</dt><dd>${money(t.paid, R)}</dd>${usdSmall(t.paid, R)}</div>
+    <div class="fig"><dt>Remaining to pay</dt><dd>${money(t.remaining, R)}</dd>${usdSmall(t.remaining, R)}</div>
   </dl>
   <div class="cols">
     <div class="stack">
@@ -129,6 +150,9 @@ function viewOverview() {
       </section>
     </div>
     <div class="stack">
+      <section class="group"><div class="group-head"><h2>Cost by event</h2><a class="plain small" href="#budget">Budget</a></div>
+        ${list('costs').length ? `<ul class="ledger ledger--double">${groupByEvent(list('costs')).map(([ev, items]) => { const g = totals(items); return `<li class="row c-brief"><div class="c-main"><strong>${esc(ev)}</strong><span class="sub">${items.length} line${items.length > 1 ? 's' : ''}${g.unpriced ? `, ${g.unpriced} not yet priced` : ''}</span></div><div class="num">${money(g.forecast, R)}${R !== 'USD' && g.forecast && usdText(g.forecast, R) ? `<span class="sub">About ${esc(usdText(g.forecast, R))}</span>` : ''}</div></li>`; }).join('')}</ul>` : `<div class="empty"><p>No budget lines yet.</p></div>`}
+      </section>
       <section class="group"><div class="group-head"><h2>Payments due</h2><a class="plain small" href="#budget">Budget</a></div>
         ${dues.length ? `<ul class="ledger">${dues.map(({ c, k }) => `<li class="row c-brief"><div class="c-main">${openBtn('costs', c, c.description)}${sampleTag(c)}<span class="sub">${esc(fmtDate(c.dueDate))}${c.dueDate < now ? ', overdue' : ''}</span></div><div class="num">${money(k.balance, c.currency)}</div></li>`).join('')}</ul>` : `<div class="empty"><p>No balances have a due date yet.</p></div>`}
       </section>
@@ -163,28 +187,30 @@ function viewTimeline() {
 
 function viewBudget() {
   const st = settings(), R = st.reportingCurrency, costs = list('costs'), t = totals();
-  const others = [...new Set(costs.map(c => cur(c.currency)).filter(c => c !== R))];
-  const rateText = others.length ? others.map(c => Number(st.rates?.[c]) > 0 ? `1 ${R} = ${Number(st.rates[c])} ${c}` : `no rate set for ${c}`).join('; ') : 'no other currencies in use';
+  const others = [...new Set([...costs.map(c => cur(c.currency)), ...(R !== 'USD' ? ['USD'] : [])].filter(c => c !== R))];
+  const rateText = others.map(c => Number(st.rates?.[c]) > 0 ? `1 ${c} = ${Number(st.rates[c])} ${R}` : `no rate set for ${c}`).join('; ');
   const head = `<div class="view-head"><div><h1>Budget</h1><p>The forecast takes the contracted amount where one exists, otherwise the latest expected cost, otherwise the estimate.</p></div><div class="tools">${addBtn('costs', 'Add budget line')}</div></div>
   <dl class="figures" style="--n:6">
-    <div class="fig"><dt>Original budget</dt><dd>${money(t.original, R)}</dd><small>Sum of original estimates</small></div>
-    <div class="fig fig--lead"><dt>Forecast total</dt><dd>${money(t.forecast, R)}</dd></div>
+    <div class="fig"><dt>Original budget</dt><dd>${money(t.original, R)}</dd>${usdSmall(t.original, R)}</div>
+    <div class="fig fig--lead"><dt>Forecast total</dt><dd>${money(t.forecast, R)}</dd>${usdSmall(t.forecast, R)}${unpricedNote(t)}</div>
     <div class="fig"><dt>Variance</dt><dd class="${t.variance > 0 ? 'over' : t.variance < 0 ? 'under' : ''}">${t.variance > 0 ? '+' : ''}${money(t.variance, R)}</dd><small>${t.variance > 0 ? 'Over the original budget' : t.variance < 0 ? 'Under the original budget' : 'On the original budget'}</small></div>
-    <div class="fig"><dt>Contracted</dt><dd>${money(t.contracted, R)}</dd></div>
-    <div class="fig"><dt>Paid to date</dt><dd>${money(t.paid, R)}</dd></div>
-    <div class="fig"><dt>Contracted balance</dt><dd>${money(t.remContracted, R)}</dd><small>Contracted less paid</small></div>
+    <div class="fig"><dt>Contracted</dt><dd>${money(t.contracted, R)}</dd>${usdSmall(t.contracted, R)}</div>
+    <div class="fig"><dt>Paid to date</dt><dd>${money(t.paid, R)}</dd>${usdSmall(t.paid, R)}</div>
+    <div class="fig"><dt>Contracted balance</dt><dd>${money(t.remContracted, R)}</dd>${usdSmall(t.remContracted, R)}</div>
   </dl>
-  <p class="assume"><span>Reported in ${esc(R)}; ${esc(rateText)}.${st.rateNote ? ' ' + esc(st.rateNote) : ''}</span>${t.missing.size ? `<span class="over">Lines in ${esc([...t.missing].join(', '))} are left out of the totals until a rate is set.</span>` : ''}${S.canWrite ? '<button class="btn btn--quiet" type="button" data-settings>Edit assumptions</button>' : ''}</p>`;
+  <p class="assume"><span>Amounts in ${esc(R)}${R !== 'USD' ? ', with an estimated US dollar column' : ''}; ${esc(rateText)}.${st.rateNote ? ' ' + esc(st.rateNote) : ''}</span>${t.missing.size ? `<span class="over">Lines in ${esc([...t.missing].join(', '))} are left out of the totals until a rate is set.</span>` : ''}${S.canWrite ? '<button class="btn btn--quiet" type="button" data-settings>Edit assumptions</button>' : ''}</p>`;
   if (!costs.length) return head + empty('No budget lines yet. Add an allowance or a contracted cost; vendor quotes stay out of the forecast until they are linked here.', 'costs', 'Add budget line');
   const amt = (c, k, key) => c[key] == null ? '<span class="dim">–</span>' : `<span class="${k.kind === key ? 'basis' : 'dim'}">${money(c[key], c.currency)}</span>`;
-  return head + groupBy(costs, 'workstream').map(([ws, items]) => {
-    const g = totals(items);
-    return `<section class="group"><div class="group-head"><h2>${esc(ws)}</h2><span class="sum">Forecast ${money(g.forecast, R)}, paid ${money(g.paid, R)}</span></div>
-    <div class="row-head c-budget"><span>Item</span><span class="num">Estimate</span><span class="num">Expected</span><span class="num">Contracted</span><span class="num">Paid</span><span class="num">Balance</span><span>Due</span></div>
-    <ul class="ledger ledger--double">${items.map(c => { const k = costCalc(c); return `<li class="row c-budget">
-      <div class="c-main">${openBtn('costs', c, c.description)}${sampleTag(c)}<span class="sub">${esc(vendorName(c.vendorId) || 'Allowance, no vendor linked')}</span>${attCount(c)}</div>
+  const showUsd = R !== 'USD';
+  return head + groupByEvent(costs).map(([ev, items]) => {
+    const g = totals(items), gu = usdText(g.forecast, R);
+    return `<section class="group"><div class="group-head"><h2>${esc(ev)}</h2><span class="sum">Forecast ${money(g.forecast, R)}${showUsd && gu && g.forecast ? ` (about ${esc(gu)})` : ''}, paid ${money(g.paid, R)}${g.unpriced ? `, ${g.unpriced} not yet priced` : ''}</span></div>
+    <div class="row-head c-budget${showUsd ? ' has-usd' : ''}"><span>Item</span><span class="num">Estimate</span><span class="num">Expected</span><span class="num">Contracted</span><span class="num">Paid</span><span class="num">Balance</span>${showUsd ? '<span class="num">Forecast in USD</span>' : ''}<span>Due</span></div>
+    <ul class="ledger ledger--double">${items.map(c => { const k = costCalc(c); return `<li class="row c-budget${showUsd ? ' has-usd' : ''}">
+      <div class="c-main">${openBtn('costs', c, c.description)}${sampleTag(c)}<span class="sub">${esc([c.workstream, vendorName(c.vendorId) || 'no vendor yet'].filter(Boolean).join(', '))}</span>${attCount(c)}</div>
       <div class="num" data-label="Estimate">${amt(c, k, 'estimate')}</div><div class="num" data-label="Expected">${amt(c, k, 'expected')}</div><div class="num" data-label="Contracted">${amt(c, k, 'contracted')}</div>
-      <div class="num" data-label="Paid">${k.paid ? money(k.paid, c.currency) : '<span class="dim">–</span>'}</div><div class="num" data-label="Balance">${money(k.balance, c.currency)}</div>
+      <div class="num" data-label="Paid">${k.paid ? money(k.paid, c.currency) : '<span class="dim">–</span>'}</div><div class="num" data-label="Balance">${priced(c) ? money(k.balance, c.currency) : '<span class="dim">Not yet priced</span>'}</div>
+      ${showUsd ? `<div class="num" data-label="In USD">${priced(c) && usdText(k.basis, c.currency) ? `<span class="dim">${esc(usdText(k.basis, c.currency))}</span>` : '<span class="dim">–</span>'}</div>` : ''}
       <div data-label="Due" class="small${c.dueDate ? '' : ' is-blank'}${c.dueDate && c.dueDate < today() && k.balance > 0 ? ' over' : ''}">${esc(fmtDate(c.dueDate))}</div></li>`; }).join('')}</ul></section>`;
   }).join('');
 }
@@ -312,7 +338,8 @@ function formFields(coll, r) {
     ${F.area('notes', 'Notes', r.notes)}`;
   if (coll === 'costs') return `
     ${F.text('description', 'Description', r.description, 'required')}
-    <div class="pair">${F.select('workstream', 'Workstream', wsOptions(r.workstream))}${F.vendor(r.vendorId, 'Vendor')}</div>
+    <div class="pair">${F.select('event', 'Event', opts([['', 'Choose an event'], ...new Set([...(settings().events || []), ...(r.event && !(settings().events || []).includes(r.event) ? [r.event] : [])])].map(x => Array.isArray(x) ? x : [x, x]), r.event || ''))}${F.select('workstream', 'Line item type', wsOptions(r.workstream))}</div>
+    ${F.vendor(r.vendorId, 'Vendor')}
     <div class="trio">${F.money('estimate', 'Original estimate', r.estimate)}${F.money('expected', 'Latest expected cost', r.expected)}${F.money('contracted', 'Contracted amount', r.contracted)}</div>
     <div class="pair">${F.cur(r.currency)}${F.date('dueDate', 'Payment due', r.dueDate)}</div>
     <div class="sub-block"><h3>Deposits and payments</h3><div id="pay-list"></div><div><button class="btn" type="button" data-add-pay>Add a payment</button></div></div>
@@ -385,7 +412,7 @@ function gather(form) {
   const rec = { ...base };
   delete rec.id;
   if (coll === 'vendors') Object.assign(rec, { name: g('name'), category: g('category'), status: g('status'), quote: num(g('quote')), currency: g('currency'), url: g('url'), notes: g('notes') });
-  if (coll === 'costs') Object.assign(rec, { description: g('description'), workstream: g('workstream'), vendorId: g('vendorId'), estimate: num(g('estimate')), expected: num(g('expected')), contracted: num(g('contracted')), currency: g('currency'), dueDate: g('dueDate'), notes: g('notes'),
+  if (coll === 'costs') Object.assign(rec, { description: g('description'), event: g('event'), workstream: g('workstream'), vendorId: g('vendorId'), estimate: num(g('estimate')), expected: num(g('expected')), contracted: num(g('contracted')), currency: g('currency'), dueDate: g('dueDate'), notes: g('notes'),
     payments: draft.payments.filter(p => num(p.amount) != null).map(p => ({ id: p.id, date: p.date || '', amount: num(p.amount), note: p.note || '' })) });
   if (coll === 'milestones') Object.assign(rec, { title: g('title'), kind: g('kind'), workstream: g('workstream'), owner: g('owner'), due: g('due'), status: g('status'), vendorId: g('vendorId'), notes: g('notes') });
   if (coll === 'decisions') {
@@ -428,10 +455,11 @@ function openSettings() {
       <div class="pair">${F.date('weddingDate', 'Wedding date', st.weddingDate)}<fieldset class="field"><legend>Status</legend><div class="checks"><label><input type="checkbox" name="dateConfirmed" id="f-dateConfirmed"${st.dateConfirmed ? ' checked' : ''}> Date is confirmed</label></div></fieldset></div>
       <div class="sub-block"><h3>Currency assumptions</h3>
       ${F.select('reportingCurrency', 'Reporting currency', opts([...new Set([st.reportingCurrency, 'USD', 'ILS', 'EUR', 'GBP'])], st.reportingCurrency))}
-      ${used.map(c => `<label class="field"><span>1 ${esc(st.reportingCurrency)} equals how many ${esc(c)}</span><input type="text" inputmode="decimal" name="rate-${esc(c)}" id="f-rate-${esc(c)}" value="${st.rates?.[c] ?? ''}"></label>`).join('')}
+      ${used.map(c => `<label class="field"><span>1 ${esc(c)} equals how many ${esc(st.reportingCurrency)}</span><input type="text" inputmode="decimal" name="rate-${esc(c)}" id="f-rate-${esc(c)}" value="${st.rates?.[c] ?? ''}"></label>`).join('')}
       ${F.text('newCur', 'Add a currency (three-letter code)', '', 'maxlength="3" placeholder="EUR"')}
       ${F.text('rateNote', 'Note on the rate used', st.rateNote, 'placeholder="Source and date of the rate"')}
       <p class="small muted">Changing the reporting currency re-bases the rates. Lines in a currency with no rate are left out of totals and flagged.</p></div>
+      <div class="sub-block"><h3>Events</h3>${F.area('events', 'One per line. The budget is grouped by these', (st.events || []).join('\n'))}</div>
       <div class="sub-block"><h3>Workstreams</h3>${F.area('workstreams', 'One per line. Used as timeline and budget groups and vendor categories', st.workstreams.join('\n'))}</div>
       <p class="form-error" id="form-error" role="alert" hidden></p>
     </div>
@@ -446,13 +474,14 @@ async function submitSettings(form) {
   const nc = g('newCur').toUpperCase();
   if (nc && !/^[A-Z]{3}$/.test(nc)) { formError('Currency codes are three letters, such as EUR.'); return; }
   if (nc && nc !== R && !(nc in rates)) rates[nc] = st.rates?.[nc] ?? 0;
-  if (R !== st.reportingCurrency) { // re-base: rates were per 1 old reporting unit
+  if (R !== st.reportingCurrency) { // re-base: rates were old-reporting-currency units per one unit of each currency
     const k = rates[R]; const re = {};
     if (k > 0) { for (const [c, v] of Object.entries(rates)) if (c !== R && v > 0) re[c] = +(v / k).toFixed(6); re[st.reportingCurrency] = +(1 / k).toFixed(6); }
     rates = re;
   }
+  const evs = g('events').split('\n').map(s => s.trim()).filter(Boolean);
   const ws = g('workstreams').split('\n').map(s => s.trim()).filter(Boolean);
-  const body = ({ weddingDate: g('weddingDate'), dateConfirmed: fd.get('dateConfirmed') === 'on', reportingCurrency: R, rates, rateNote: g('rateNote'), workstreams: ws.length ? [...new Set(ws)] : st.workstreams, people: st.people });
+  const body = ({ weddingDate: g('weddingDate'), dateConfirmed: fd.get('dateConfirmed') === 'on', reportingCurrency: R, rates, rateNote: g('rateNote'), workstreams: ws.length ? [...new Set(ws)] : st.workstreams, events: evs.length ? [...new Set(evs)] : st.events, people: st.people });
   const iam = g('iam'); if (iam) { S.me = iam; try { localStorage.setItem('wd-name', iam); } catch {} }
   try { await send([{ op: 'set', coll: 'settings', id: 'main', rec: stampRec(body) }]); closeSheet(); } catch (e) { formError(refused(e)); }
 }
@@ -462,7 +491,7 @@ document.addEventListener('click', async e => {
   const t = e.target.closest('button, a, label'); if (!t) return;
   const d = t.dataset;
   if (d.open) { const [c, id] = d.open.split(':'); openSheet(c, id); }
-  else if (d.new) openSheet(d.new, null, d.vendor ? (v => ({ vendorId: v.id, workstream: v.category, description: v.name, expected: v.quote, estimate: v.quote, currency: v.currency }))(S.data.vendors.get(d.vendor) || {}) : { workstream: S.tab === 'timeline' ? S.filters.ws : '' });
+  else if (d.new) openSheet(d.new, null, d.vendor ? (v => ({ vendorId: v.id, workstream: v.category, description: v.name, expected: v.quote, estimate: v.quote, currency: v.currency, event: 'Wedding' }))(S.data.vendors.get(d.vendor) || {}) : { workstream: S.tab === 'timeline' ? S.filters.ws : '' });
   else if ('settings' in d || t.id === 'open-settings') openSettings();
   else if ('close' in d) closeSheet();
   else if (d.iam) { S.me = d.iam; try { localStorage.setItem('wd-name', d.iam); } catch {} closeSheet(); }
@@ -532,9 +561,10 @@ function askName() {
 async function applyStarter() {
   try {
     const r = await fetch('./starter.json', { cache: 'no-store' }); if (!r.ok) return;
-    const batch = await r.json();
-    if (!batch?.id || S.applied.includes(batch.id)) return;
-    await send([...batch.ops, { op: 'set', coll: 'settings', id: 'applied', rec: { ids: [...S.applied, batch.id] } }]);
+    const file = await r.json();
+    const todo = (file.batches || [file]).filter(b => b?.id && !S.applied.includes(b.id));
+    if (!todo.length) return;
+    await send([...todo.flatMap(b => b.ops), { op: 'set', coll: 'settings', id: 'applied', rec: { ids: [...S.applied, ...todo.map(b => b.id)] } }]);
   } catch {}
 }
 

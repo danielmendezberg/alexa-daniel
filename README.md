@@ -34,7 +34,9 @@ To restore an earlier state, delete the newer files in `data/snap/` and `data/op
 
 - **Forecast** uses each budget line once: the contracted amount if there is one, otherwise the latest expected cost, otherwise the original estimate.
 - **Vendor quotes** are not counted until a vendor is linked to a budget line.
-- **Currencies** are converted to the reporting currency using the rates in Settings. A line in a currency with no rate is left out of the totals and flagged.
+- **Currencies**: amounts are in shekels by default. Settings holds one rate per currency, written as "1 USD = 3.333 ILS". The budget shows an estimated US dollar column using that rate. A line in a currency with no rate is left out of the totals and flagged.
+- **Events**: each budget line belongs to an event (Wedding, Shabbat dinner, Beach party, or All events). The budget is grouped by event; the list is edited in Settings.
+- **Unpriced lines** count as zero in the totals, and the totals say how many lines are not yet priced.
 - **Sample records** are marked Sample and can be removed in one step from the banner.
 
 ## Changing things
@@ -42,3 +44,4 @@ To restore an earlier state, delete the newer files in `data/snap/` and `data/op
 - Workstreams, the wedding date, the reporting currency and exchange rates are edited in Settings on the site.
 - The three names offered on first use are set in `DEFAULTS.people` near the top of `app.js`.
 - `seed.json` holds the sample records behind the "Load sample records" button.
+- `starter.json` holds real records entered on the couple's behalf (from the planner agreement and call notes). Each batch has an id and is applied once, the first time the site loads after it is added; after that the records belong to the site and edits are never overwritten. To add more, append a new batch with a new id.
