@@ -1073,6 +1073,457 @@
      }
     }
    ]
+  },
+  {
+   "id": "2026-12-17-v3-categories",
+   "ops": [
+    {
+     "op": "merge",
+     "coll": "settings",
+     "id": "main",
+     "rec": {
+      "workstreams": [
+       "Planning and production",
+       "Venues",
+       "Food and beverage",
+       "Staff",
+       "Photo and video",
+       "Hair and makeup",
+       "Music",
+       "Design and build-out",
+       "Staging, sound and light",
+       "Guests and travel"
+      ]
+     }
+    },
+    {
+     "op": "merge",
+     "coll": "vendors",
+     "id": "photo-team-sapir",
+     "rec": {
+      "category": "Photo and video",
+      "updatedAt": "2026-12-17T21:45:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "merge",
+     "coll": "vendors",
+     "id": "sahar-maloul",
+     "rec": {
+      "category": "Photo and video",
+      "updatedAt": "2026-12-17T21:45:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "merge",
+     "coll": "vendors",
+     "id": "dima-video",
+     "rec": {
+      "category": "Photo and video",
+      "updatedAt": "2026-12-17T21:45:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "merge",
+     "coll": "vendors",
+     "id": "gilad-video",
+     "rec": {
+      "category": "Photo and video",
+      "updatedAt": "2026-12-17T21:45:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "vendors",
+     "id": "hilton-beach",
+     "rec": {
+      "name": "Hilton Beach",
+      "category": "Venues",
+      "status": "selected",
+      "quote": null,
+      "currency": "ILS",
+      "url": "",
+      "notes": "Beach party venue.",
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:45:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "delete",
+     "coll": "costs",
+     "id": "wed-catering"
+    },
+    {
+     "op": "delete",
+     "coll": "costs",
+     "id": "wed-wine"
+    },
+    {
+     "op": "delete",
+     "coll": "costs",
+     "id": "wed-staff"
+    },
+    {
+     "op": "delete",
+     "coll": "costs",
+     "id": "wed-photo"
+    },
+    {
+     "op": "delete",
+     "coll": "costs",
+     "id": "wed-video"
+    },
+    {
+     "op": "delete",
+     "coll": "costs",
+     "id": "wed-shuttles"
+    },
+    {
+     "op": "delete",
+     "coll": "costs",
+     "id": "shabbat-dinner"
+    },
+    {
+     "op": "delete",
+     "coll": "costs",
+     "id": "shabbat-wine"
+    },
+    {
+     "op": "delete",
+     "coll": "costs",
+     "id": "beach-venue"
+    },
+    {
+     "op": "delete",
+     "coll": "costs",
+     "id": "beach-food"
+    },
+    {
+     "op": "set",
+     "coll": "costs",
+     "id": "planner-production-fee",
+     "rec": {
+      "description": "Production fee",
+      "event": "All events",
+      "workstream": "Planning and production",
+      "vendorId": "steve-bar-productions",
+      "estimate": null,
+      "expected": 60000,
+      "contracted": null,
+      "currency": "ILS",
+      "dueDate": "",
+      "notes": "Amounts exclude VAT. Agreement dated 16 Nov 2026: 60,000 NIS plus VAT (Steve first quoted 70,000 on 28 Oct). Schedule: 24,000 (40%) on signing, 18,000 (30%) three months after signing, 18,000 (30%) no later than three weeks before the event. The copy on file is signed by Daniel only, so the contracted amount is blank until the countersigned copy arrives. No payment recorded yet: as of 17 Dec Steve was still to send bank details.",
+      "payments": [],
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:45:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "costs",
+     "id": "wed-fb-catering",
+     "rec": {
+      "description": "Catering",
+      "event": "Wedding",
+      "workstream": "Food and beverage",
+      "vendorId": "",
+      "estimate": null,
+      "expected": null,
+      "contracted": null,
+      "currency": "ILS",
+      "dueDate": "",
+      "notes": "Fully kosher with rabbinic supervision, no in-between.",
+      "payments": [],
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:45:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "costs",
+     "id": "wed-fb-wine",
+     "rec": {
+      "description": "Wine and alcohol",
+      "event": "Wedding",
+      "workstream": "Food and beverage",
+      "vendorId": "",
+      "estimate": null,
+      "expected": null,
+      "contracted": null,
+      "currency": "ILS",
+      "dueDate": "",
+      "notes": "",
+      "payments": [],
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:45:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "costs",
+     "id": "wed-staff-wait",
+     "rec": {
+      "description": "Wait staff",
+      "event": "Wedding",
+      "workstream": "Staff",
+      "vendorId": "",
+      "estimate": null,
+      "expected": null,
+      "contracted": null,
+      "currency": "ILS",
+      "dueDate": "",
+      "notes": "Event-day staffing is quoted separately by Steve under the agreement, and billable only against a quote you approve.",
+      "payments": [],
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:45:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "costs",
+     "id": "wed-staff-security",
+     "rec": {
+      "description": "Security",
+      "event": "Wedding",
+      "workstream": "Staff",
+      "vendorId": "",
+      "estimate": null,
+      "expected": null,
+      "contracted": null,
+      "currency": "ILS",
+      "dueDate": "",
+      "notes": "",
+      "payments": [],
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:45:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "costs",
+     "id": "wed-pv-photo",
+     "rec": {
+      "description": "Photographers",
+      "event": "Wedding",
+      "workstream": "Photo and video",
+      "vendorId": "",
+      "estimate": 8500,
+      "expected": null,
+      "contracted": null,
+      "currency": "EUR",
+      "dueDate": "",
+      "notes": "Estimate from the 17 Dec call: Sapir's team of two quoted 8,500 EUR including travel. Not yet chosen. Steve put top Israeli photographers at about 20,000 to 26,000 NIS.",
+      "payments": [],
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:45:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "costs",
+     "id": "wed-pv-video",
+     "rec": {
+      "description": "Videographer",
+      "event": "Wedding",
+      "workstream": "Photo and video",
+      "vendorId": "",
+      "estimate": 10000,
+      "expected": null,
+      "contracted": null,
+      "currency": "USD",
+      "dueDate": "",
+      "notes": "Estimate from the 17 Dec call: Dima's team at 10,000 USD after Sapir's negotiation. Not yet chosen.",
+      "payments": [],
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:45:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "costs",
+     "id": "wed-staging",
+     "rec": {
+      "description": "Staging",
+      "event": "Wedding",
+      "workstream": "Staging, sound and light",
+      "vendorId": "",
+      "estimate": 155000,
+      "expected": null,
+      "contracted": null,
+      "currency": "ILS",
+      "dueDate": "",
+      "notes": "Estimate from the 17 Dec call: Steve gave a rough range of 140K to 170K and said he wasn't sure of it. Entered as the midpoint, assuming shekels (he didn't say). May be shared with the other planner's event at the Tower of David.",
+      "payments": [],
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:45:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "costs",
+     "id": "wed-shuttles",
+     "rec": {
+      "description": "Shuttles",
+      "event": "Wedding",
+      "workstream": "Guests and travel",
+      "vendorId": "",
+      "estimate": null,
+      "expected": null,
+      "contracted": null,
+      "currency": "ILS",
+      "dueDate": "",
+      "notes": "Vans between hotels and venues.",
+      "payments": [],
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:45:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "costs",
+     "id": "shabbat-fb-dinner",
+     "rec": {
+      "description": "Dinner at The Norman",
+      "event": "Shabbat dinner",
+      "workstream": "Food and beverage",
+      "vendorId": "the-norman",
+      "estimate": null,
+      "expected": null,
+      "contracted": null,
+      "currency": "ILS",
+      "dueDate": "",
+      "notes": "",
+      "payments": [],
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:45:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "costs",
+     "id": "shabbat-fb-wine",
+     "rec": {
+      "description": "Wine",
+      "event": "Shabbat dinner",
+      "workstream": "Food and beverage",
+      "vendorId": "",
+      "estimate": null,
+      "expected": null,
+      "contracted": null,
+      "currency": "ILS",
+      "dueDate": "",
+      "notes": "",
+      "payments": [],
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:45:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "costs",
+     "id": "beach-venue",
+     "rec": {
+      "description": "Beach venue",
+      "event": "Beach party",
+      "workstream": "Venues",
+      "vendorId": "hilton-beach",
+      "estimate": null,
+      "expected": null,
+      "contracted": null,
+      "currency": "ILS",
+      "dueDate": "",
+      "notes": "Hilton Beach.",
+      "payments": [],
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:45:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "costs",
+     "id": "beach-fb-food",
+     "rec": {
+      "description": "Food",
+      "event": "Beach party",
+      "workstream": "Food and beverage",
+      "vendorId": "",
+      "estimate": null,
+      "expected": null,
+      "contracted": null,
+      "currency": "ILS",
+      "dueDate": "",
+      "notes": "",
+      "payments": [],
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:45:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "costs",
+     "id": "beach-fb-drinks",
+     "rec": {
+      "description": "Drinks",
+      "event": "Beach party",
+      "workstream": "Food and beverage",
+      "vendorId": "",
+      "estimate": null,
+      "expected": null,
+      "contracted": null,
+      "currency": "ILS",
+      "dueDate": "",
+      "notes": "",
+      "payments": [],
+      "attachments": [],
+      "updatedAt": "2026-12-17T21:45:00.000Z",
+      "updatedBy": "Set up from call notes"
+     }
+    },
+    {
+     "op": "merge",
+     "coll": "decisions",
+     "id": "d-photographer",
+     "rec": {
+      "workstream": "Photo and video",
+      "costId": "wed-pv-photo"
+     }
+    },
+    {
+     "op": "merge",
+     "coll": "decisions",
+     "id": "d-videographer",
+     "rec": {
+      "workstream": "Photo and video",
+      "costId": "wed-pv-video"
+     }
+    },
+    {
+     "op": "merge",
+     "coll": "milestones",
+     "id": "m-dima-call",
+     "rec": {
+      "workstream": "Photo and video"
+     }
+    }
+   ]
   }
  ]
 }

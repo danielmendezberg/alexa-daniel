@@ -7,7 +7,7 @@ const COLLS = ['vendors', 'costs', 'milestones', 'decisions'];
 const TABS = ['overview', 'timeline', 'budget', 'decisions', 'vendors'];
 const DEFAULTS = {
   weddingDate: '', dateConfirmed: false, reportingCurrency: 'ILS', rates: { USD: 3.333, EUR: 3.5934 }, rateNote: '',
-  workstreams: ['Planning and production', 'Venues', 'Catering', 'Wine and bar', 'Wait staff', 'Photography', 'Videography', 'Hair and makeup', 'Music', 'Design and build-out', 'Staging, sound and light', 'Guests and travel'],
+  workstreams: ['Planning and production', 'Venues', 'Food and beverage', 'Staff', 'Photo and video', 'Hair and makeup', 'Music', 'Design and build-out', 'Staging, sound and light', 'Guests and travel'],
   events: ['Wedding', 'Shabbat dinner', 'Beach party', 'All events'],
   people: ['Steve', 'Sapir', 'Daniel', 'Alexa'],
 };
@@ -132,7 +132,7 @@ function viewOverview() {
   }
   const miss = t.missing.size ? `<small class="over">Excludes ${esc([...t.missing].join(', '))}: no exchange rate set</small>` : '';
   return `
-  <div class="view-head"><div><h1>Overview</h1><p>Wedding at the Tower of David and Zedekiah's Cave, Shabbat dinner at The Norman, then a beach party. Totals in ${esc(R)}${R !== 'USD' ? ' with US dollar estimates' : ''}.</p></div></div>
+  <div class="view-head"><div><h1>Overview</h1><p>Wedding at the Tower of David and Zedekiah's Cave, Shabbat dinner at The Norman, then a beach party at Hilton Beach. Totals in ${esc(R)}${R !== 'USD' ? ' with US dollar estimates' : ''}.</p></div></div>
   <dl class="figures" style="--n:5">
     <div class="fig fig--lead"><dt>Wedding</dt>${count}</div>
     <div class="fig"><dt>Milestones complete</dt><dd>${done} of ${ms.length}</dd><div class="meter" role="img" aria-label="${done} of ${ms.length} complete"><i style="transform:scaleX(${ms.length ? done / ms.length : 0})"></i></div></div>
@@ -190,13 +190,10 @@ function viewBudget() {
   const others = [...new Set([...costs.map(c => cur(c.currency)), ...(R !== 'USD' ? ['USD'] : [])].filter(c => c !== R))];
   const rateText = others.map(c => Number(st.rates?.[c]) > 0 ? `1 ${c} = ${Number(st.rates[c])} ${R}` : `no rate set for ${c}`).join('; ');
   const head = `<div class="view-head"><div><h1>Budget</h1><p>The forecast takes the contracted amount where one exists, otherwise the latest expected cost, otherwise the estimate.</p></div><div class="tools">${addBtn('costs', 'Add budget line')}</div></div>
-  <dl class="figures" style="--n:6">
-    <div class="fig"><dt>Original budget</dt><dd>${money(t.original, R)}</dd>${usdSmall(t.original, R)}</div>
+  <dl class="figures" style="--n:3">
     <div class="fig fig--lead"><dt>Forecast total</dt><dd>${money(t.forecast, R)}</dd>${usdSmall(t.forecast, R)}${unpricedNote(t)}</div>
-    <div class="fig"><dt>Variance</dt><dd class="${t.variance > 0 ? 'over' : t.variance < 0 ? 'under' : ''}">${t.variance > 0 ? '+' : ''}${money(t.variance, R)}</dd><small>${t.variance > 0 ? 'Over the original budget' : t.variance < 0 ? 'Under the original budget' : 'On the original budget'}</small></div>
-    <div class="fig"><dt>Contracted</dt><dd>${money(t.contracted, R)}</dd>${usdSmall(t.contracted, R)}</div>
     <div class="fig"><dt>Paid to date</dt><dd>${money(t.paid, R)}</dd>${usdSmall(t.paid, R)}</div>
-    <div class="fig"><dt>Contracted balance</dt><dd>${money(t.remContracted, R)}</dd>${usdSmall(t.remContracted, R)}</div>
+    <div class="fig"><dt>Remaining to pay</dt><dd>${money(t.remaining, R)}</dd>${usdSmall(t.remaining, R)}</div>
   </dl>
   <p class="assume"><span>Amounts in ${esc(R)}${R !== 'USD' ? ', with an estimated US dollar column' : ''}; ${esc(rateText)}.${st.rateNote ? ' ' + esc(st.rateNote) : ''}</span>${t.missing.size ? `<span class="over">Lines in ${esc([...t.missing].join(', '))} are left out of the totals until a rate is set.</span>` : ''}${S.canWrite ? '<button class="btn btn--quiet" type="button" data-settings>Edit assumptions</button>' : ''}</p>`;
   if (!costs.length) return head + empty('No budget lines yet. Add an allowance or a contracted cost; vendor quotes stay out of the forecast until they are linked here.', 'costs', 'Add budget line');
@@ -207,7 +204,7 @@ function viewBudget() {
     return `<section class="group"><div class="group-head"><h2>${esc(ev)}</h2><span class="sum">Forecast ${money(g.forecast, R)}${showUsd && gu && g.forecast ? ` (about ${esc(gu)})` : ''}, paid ${money(g.paid, R)}${g.unpriced ? `, ${g.unpriced} not yet priced` : ''}</span></div>
     <div class="row-head c-budget${showUsd ? ' has-usd' : ''}"><span>Item</span><span class="num">Estimate</span><span class="num">Expected</span><span class="num">Contracted</span><span class="num">Paid</span><span class="num">Balance</span>${showUsd ? '<span class="num">Forecast in USD</span>' : ''}<span>Due</span></div>
     <ul class="ledger ledger--double">${items.map(c => { const k = costCalc(c); return `<li class="row c-budget${showUsd ? ' has-usd' : ''}">
-      <div class="c-main">${openBtn('costs', c, c.description)}${sampleTag(c)}<span class="sub">${esc([c.workstream, vendorName(c.vendorId) || 'no vendor yet'].filter(Boolean).join(', '))}</span>${attCount(c)}</div>
+      <div class="c-main">${openBtn('costs', c, c.description)}${k.kind === 'estimate' && priced(c) ? ' <span class="tag">Estimate</span>' : ''}${sampleTag(c)}<span class="sub">${esc([c.workstream, vendorName(c.vendorId) || 'no vendor yet'].filter(Boolean).join(', '))}</span>${attCount(c)}</div>
       <div class="num" data-label="Estimate">${amt(c, k, 'estimate')}</div><div class="num" data-label="Expected">${amt(c, k, 'expected')}</div><div class="num" data-label="Contracted">${amt(c, k, 'contracted')}</div>
       <div class="num" data-label="Paid">${k.paid ? money(k.paid, c.currency) : '<span class="dim">–</span>'}</div><div class="num" data-label="Balance">${priced(c) ? money(k.balance, c.currency) : '<span class="dim">Not yet priced</span>'}</div>
       ${showUsd ? `<div class="num" data-label="In USD">${priced(c) && usdText(k.basis, c.currency) ? `<span class="dim">${esc(usdText(k.basis, c.currency))}</span>` : '<span class="dim">–</span>'}</div>` : ''}
