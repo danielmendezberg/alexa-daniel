@@ -1559,6 +1559,162 @@
      }
     }
    ]
+  },
+  {
+   "id": "2026-12-20-v5-photography",
+   "ops": [
+    {
+     "op": "merge",
+     "coll": "settings",
+     "id": "main",
+     "rec": {
+      "weddingDate": "2027-09-02",
+      "dateConfirmed": false,
+      "updatedAt": "2026-12-20T15:00:00.000Z",
+      "updatedBy": "Set up from photography contract"
+     }
+    },
+    {
+     "op": "merge",
+     "coll": "vendors",
+     "id": "photo-team-sapir",
+     "rec": {
+      "name": "The Fashion Wedding (Daniela Rettore)",
+      "category": "Photo and video",
+      "quote": 8500,
+      "currency": "EUR",
+      "notes": "Verona-based studio, Daniela Rettore plus a second photographer. Contract for 2 Sept 2027: 10 hours of coverage, at least 700 edited photos, online gallery for 12 months, travel included. Extra hours are 1,000 EUR each, paid on the day. Signed by Daniela on 9 Dec 2026; not yet signed by you. Bank details are in the contract.",
+      "updatedAt": "2026-12-20T15:00:00.000Z",
+      "updatedBy": "Set up from photography contract"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "costs",
+     "id": "wed-pv-photo",
+     "rec": {
+      "description": "Photographers",
+      "event": "Wedding",
+      "workstream": "Photo and video",
+      "vendorId": "photo-team-sapir",
+      "estimate": null,
+      "expected": 8500,
+      "contracted": null,
+      "currency": "EUR",
+      "dueDate": "2027-09-02",
+      "payments": [],
+      "attachments": [],
+      "notes": "The Fashion Wedding contract: 8,500 EUR total. 2,000 EUR deposit by bank transfer on signing, non-refundable once the date is confirmed. 6,500 EUR balance in cash on the wedding day. Extra coverage beyond 10 hours is 1,000 EUR an hour, also paid on the day. Contracted amount stays blank until you both sign.",
+      "updatedAt": "2026-12-20T15:00:00.000Z",
+      "updatedBy": "Set up from photography contract"
+     }
+    },
+    {
+     "op": "merge",
+     "coll": "decisions",
+     "id": "d-photographer",
+     "rec": {
+      "options": "The Fashion Wedding (Daniela Rettore) at 8,500 EUR including travel; contract received, signed by Daniela on 9 Dec. Alternative: Sahar Maloul, local.",
+      "recommendation": "Steve and Sapir recommend The Fashion Wedding. Signing the contract and paying the deposit settles this.",
+      "updatedAt": "2026-12-20T15:00:00.000Z",
+      "updatedBy": "Set up from photography contract"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "milestones",
+     "id": "m-photo-sign",
+     "rec": {
+      "title": "Sign the photography contract and pay the 2,000 EUR deposit",
+      "kind": "Milestone",
+      "workstream": "Photo and video",
+      "owner": "Daniel",
+      "due": "",
+      "status": "not-started",
+      "vendorId": "photo-team-sapir",
+      "notes": "The date is only held once Daniela has the signed contract and the deposit. Both of you sign.",
+      "attachments": [],
+      "updatedAt": "2026-12-20T15:00:00.000Z",
+      "updatedBy": "Set up from photography contract"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "milestones",
+     "id": "m-photo-visas",
+     "rec": {
+      "title": "Start the photographers' visas and work permits",
+      "kind": "Milestone",
+      "workstream": "Photo and video",
+      "owner": "Sapir",
+      "due": "2027-06-02",
+      "status": "not-started",
+      "vendorId": "photo-team-sapir",
+      "notes": "The contract has Sapir run this for both photographers, starting at least three months before the wedding. The deposit is lost if they can't get permits.",
+      "attachments": [],
+      "updatedAt": "2026-12-20T15:00:00.000Z",
+      "updatedBy": "Set up from photography contract"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "milestones",
+     "id": "m-photo-cancel",
+     "rec": {
+      "title": "Last day to cancel the photographers without a penalty",
+      "kind": "Milestone",
+      "workstream": "Photo and video",
+      "owner": "Daniel",
+      "due": "2027-03-02",
+      "status": "not-started",
+      "vendorId": "photo-team-sapir",
+      "notes": "Six months before the wedding. The deposit is kept either way; cancelling within the last month costs half the full fee.",
+      "attachments": [],
+      "updatedAt": "2026-12-20T15:00:00.000Z",
+      "updatedBy": "Set up from photography contract"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "milestones",
+     "id": "m-photo-balance",
+     "rec": {
+      "title": "Pay the photographers' balance (6,500 EUR in cash)",
+      "kind": "Milestone",
+      "workstream": "Photo and video",
+      "owner": "Daniel",
+      "due": "2027-09-02",
+      "status": "not-started",
+      "vendorId": "photo-team-sapir",
+      "notes": "Cash on the wedding day, plus any extra hours at 1,000 EUR each.",
+      "attachments": [],
+      "updatedAt": "2026-12-20T15:00:00.000Z",
+      "updatedBy": "Set up from photography contract"
+     }
+    },
+    {
+     "op": "merge",
+     "coll": "milestones",
+     "id": "m-planner-final",
+     "rec": {
+      "due": "2027-08-12",
+      "notes": "No later than three weeks before the wedding. Date assumes the wedding on 2 Sept 2027.",
+      "updatedAt": "2026-12-20T15:00:00.000Z",
+      "updatedBy": "Set up from photography contract"
+     }
+    },
+    {
+     "op": "merge",
+     "coll": "milestones",
+     "id": "m-cancel-cutoff",
+     "rec": {
+      "due": "2027-03-02",
+      "notes": "Six months before the wedding; after that the full fee is due if you cancel. Date assumes the wedding on 2 Sept 2027.",
+      "updatedAt": "2026-12-20T15:00:00.000Z",
+      "updatedBy": "Set up from photography contract"
+     }
+    }
+   ]
   }
  ]
 }
