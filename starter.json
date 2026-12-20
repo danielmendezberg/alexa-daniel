@@ -1715,6 +1715,220 @@
      }
     }
    ]
+  },
+  {
+   "id": "2026-12-20-v6-venue-video",
+   "ops": [
+    {
+     "op": "merge",
+     "coll": "vendors",
+     "id": "tower-of-david",
+     "rec": {
+      "quote": 150000,
+      "currency": "ILS",
+      "notes": "Contract for Huppa + Reception, Thursday 2 Sept 2027, 17:00 to 22:00, about 250 guests, producer Steve Bar. Music allowed until 23:00. No fireworks, smoke machines or torches; candles need approval; no drones within 200 m without police and aviation approval. Setup from 1 Sept once the previous event clears; equipment out by 6:00 the next morning, or 1,000 NIS an hour. Not yet signed.",
+      "updatedAt": "2026-12-20T15:10:00.000Z",
+      "updatedBy": "Set up from contracts"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "costs",
+     "id": "wed-venue",
+     "rec": {
+      "contracted": null,
+      "payments": [],
+      "attachments": [],
+      "description": "Wedding venue",
+      "event": "Wedding",
+      "workstream": "Venues",
+      "vendorId": "tower-of-david",
+      "estimate": null,
+      "expected": 150000,
+      "currency": "ILS",
+      "dueDate": "2027-09-09",
+      "notes": "Tower of David contract: 150,000 NIS rental. 30,000 NIS (20%) on signing to hold the date; 120,000 NIS within 7 days after the event against an official invoice. The contract doesn't say whether VAT is included. Cancellation: the deposit is non-refundable except for force majeure; 50% of the cost if cancelled 31 to 90 days out, the full cost within 30 days, and a 2% handling fee in any case. Contracted amount stays blank until signed.",
+      "updatedAt": "2026-12-20T15:10:00.000Z",
+      "updatedBy": "Set up from contracts"
+     }
+    },
+    {
+     "op": "merge",
+     "coll": "milestones",
+     "id": "m-tod-contract",
+     "rec": {
+      "title": "Sign the Tower of David contract and pay the 30,000 NIS deposit",
+      "notes": "Contract received for Huppa + Reception on 2 Sept 2027. The date is held once it's signed and the deposit is paid.",
+      "updatedAt": "2026-12-20T15:10:00.000Z",
+      "updatedBy": "Set up from contracts"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "milestones",
+     "id": "m-tod-insurance",
+     "rec": {
+      "title": "Give the Tower of David proof of event insurance",
+      "kind": "Milestone",
+      "workstream": "Venues",
+      "owner": "Steve",
+      "due": "",
+      "status": "not-started",
+      "vendorId": "tower-of-david",
+      "notes": "Due within 30 days of signing: third-party liability of 5M NIS and employers' liability of 20M NIS, naming the museum. Confirm with Steve that his production insurance covers this.",
+      "attachments": [],
+      "updatedAt": "2026-12-20T15:10:00.000Z",
+      "updatedBy": "Set up from contracts"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "milestones",
+     "id": "m-tod-cancel",
+     "rec": {
+      "title": "Tower of David: cancelling now costs 50% of the rental",
+      "kind": "Milestone",
+      "workstream": "Venues",
+      "owner": "Daniel",
+      "due": "2027-06-04",
+      "status": "not-started",
+      "vendorId": "tower-of-david",
+      "notes": "From 90 days before the wedding, cancelling costs 50%; from 3 Aug 2027 (30 days out) it costs the full 150,000 NIS.",
+      "attachments": [],
+      "updatedAt": "2026-12-20T15:10:00.000Z",
+      "updatedBy": "Set up from contracts"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "milestones",
+     "id": "m-tod-balance",
+     "rec": {
+      "title": "Pay the Tower of David balance (120,000 NIS)",
+      "kind": "Milestone",
+      "workstream": "Venues",
+      "owner": "Daniel",
+      "due": "2027-09-09",
+      "status": "not-started",
+      "vendorId": "tower-of-david",
+      "notes": "Within 7 days after the event, against an official invoice.",
+      "attachments": [],
+      "updatedAt": "2026-12-20T15:10:00.000Z",
+      "updatedBy": "Set up from contracts"
+     }
+    },
+    {
+     "op": "merge",
+     "coll": "decisions",
+     "id": "d-dinner-location",
+     "rec": {
+      "recommendation": "Steve is pursuing your preference. It depends on the other planner's event that day (staging, crew, clearing out); he'll report back after meeting her and the technical producer. The Tower of David contract is written as Huppa + Reception, 17:00 to 22:00: confirm with Steve whether that reception includes dinner.",
+      "updatedAt": "2026-12-20T15:10:00.000Z",
+      "updatedBy": "Set up from contracts"
+     }
+    },
+    {
+     "op": "merge",
+     "coll": "vendors",
+     "id": "gilad-video",
+     "rec": {
+      "name": "Gilad Mordehy (Handcraft Weddings)",
+      "url": "https://www.giladmordehyfilms.com",
+      "quote": 16100,
+      "currency": "ILS",
+      "status": "considering",
+      "notes": "Signature package, 16,100 NIS including VAT: one-minute teaser within 10 working days, three 10 to 20 second social clips, a short film and a documentary film, 8mm film footage, and a personal app for TV and mobile. Everything delivered within 120 working days once paid in full. The crew sits and eats with guests during the meal. Contract received, initialled by Gilad, not yet signed by you.",
+      "updatedAt": "2026-12-20T15:10:00.000Z",
+      "updatedBy": "Set up from contracts"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "costs",
+     "id": "wed-pv-video",
+     "rec": {
+      "contracted": null,
+      "payments": [],
+      "attachments": [],
+      "description": "Videographer",
+      "event": "Wedding",
+      "workstream": "Photo and video",
+      "vendorId": "gilad-video",
+      "estimate": null,
+      "expected": 16100,
+      "currency": "ILS",
+      "dueDate": "2027-09-07",
+      "notes": "Handcraft Weddings contract: 16,100 NIS including VAT. 2,000 NIS deposit on signing, non-refundable unless Gilad can't provide the service for reasons outside your control. Balance of 14,100 NIS within 3 working days after the wedding, or a 500 NIS late fee. Cancelling less than 120 days out costs 20% of the fee. Dima's team (10,000 USD) is still on the Vendors tab. Contracted amount stays blank until signed.",
+      "updatedAt": "2026-12-20T15:10:00.000Z",
+      "updatedBy": "Set up from contracts"
+     }
+    },
+    {
+     "op": "merge",
+     "coll": "decisions",
+     "id": "d-videographer",
+     "rec": {
+      "options": "Gilad Mordehy (Handcraft Weddings) at 16,100 NIS including VAT, contract received. Dima's team at 10,000 USD.",
+      "recommendation": "Signing Gilad's contract and paying the deposit settles this.",
+      "updatedAt": "2026-12-20T15:10:00.000Z",
+      "updatedBy": "Set up from contracts"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "milestones",
+     "id": "m-video-sign",
+     "rec": {
+      "title": "Sign the video contract and pay the 2,000 NIS deposit",
+      "kind": "Milestone",
+      "workstream": "Photo and video",
+      "owner": "Daniel",
+      "due": "",
+      "status": "not-started",
+      "vendorId": "gilad-video",
+      "notes": "Fill in your names, the date and the venues on page 1; both of you sign on page 5.",
+      "attachments": [],
+      "updatedAt": "2026-12-20T15:10:00.000Z",
+      "updatedBy": "Set up from contracts"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "milestones",
+     "id": "m-video-cancel",
+     "rec": {
+      "title": "Last day to cancel the videographer without a 20% fee",
+      "kind": "Milestone",
+      "workstream": "Photo and video",
+      "owner": "Daniel",
+      "due": "2027-05-05",
+      "status": "not-started",
+      "vendorId": "gilad-video",
+      "notes": "120 days before the wedding.",
+      "attachments": [],
+      "updatedAt": "2026-12-20T15:10:00.000Z",
+      "updatedBy": "Set up from contracts"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "milestones",
+     "id": "m-video-balance",
+     "rec": {
+      "title": "Pay the videographer's balance (14,100 NIS)",
+      "kind": "Milestone",
+      "workstream": "Photo and video",
+      "owner": "Daniel",
+      "due": "2027-09-07",
+      "status": "not-started",
+      "vendorId": "gilad-video",
+      "notes": "Within 3 working days after the wedding; 500 NIS late fee after that.",
+      "attachments": [],
+      "updatedAt": "2026-12-20T15:10:00.000Z",
+      "updatedBy": "Set up from contracts"
+     }
+    }
+   ]
   }
  ]
 }
