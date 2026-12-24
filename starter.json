@@ -1929,6 +1929,79 @@
      }
     }
    ]
+  },
+  {
+   "id": "2026-12-24-v7-tod-quote",
+   "ops": [
+    {
+     "op": "merge",
+     "coll": "vendors",
+     "id": "tower-of-david",
+     "rec": {
+      "quote": 250000,
+      "currency": "ILS",
+      "notes": "Updated quote on 24 Dec 2026: 250,000 NIS for the whole night at the Tower of David (chuppah and dinner), before moving to the cave for the party. Replaces the earlier 150,000 NIS contract for Huppa + Reception, 17:00 to 22:00, about 250 guests. Site rules from that contract: no fireworks, smoke machines or torches; candles need approval; no drones within 200 m without police and aviation approval. Updated contract not yet received or signed.",
+      "updatedAt": "2026-12-24T14:00:00.000Z",
+      "updatedBy": "Updated from Daniel"
+     }
+    },
+    {
+     "op": "merge",
+     "coll": "costs",
+     "id": "wed-venue",
+     "rec": {
+      "expected": 250000,
+      "currency": "ILS",
+      "notes": "Updated quote on 24 Dec 2026: 250,000 NIS for the whole night (chuppah and dinner), before the party moves to the cave. The earlier contract was 150,000 NIS for Huppa + Reception, 17:00 to 22:00. Under that contract's terms (to confirm for the new quote): 20% on signing, which would be 50,000 NIS; the balance within 7 days after the event against an official invoice; 50% of the cost if cancelled 31 to 90 days out, the full cost within 30 days, and a 2% handling fee in any case. VAT not stated. Contracted amount stays blank until the updated contract is signed.",
+      "updatedAt": "2026-12-24T14:00:00.000Z",
+      "updatedBy": "Updated from Daniel"
+     }
+    },
+    {
+     "op": "merge",
+     "coll": "milestones",
+     "id": "m-tod-contract",
+     "rec": {
+      "title": "Get and sign the updated Tower of David contract",
+      "notes": "New quote of 250,000 NIS for the whole night. Ask Steve for the updated contract and confirm the deposit (20%, or 50,000 NIS, under the earlier terms), the hours, and whether VAT is included.",
+      "updatedAt": "2026-12-24T14:00:00.000Z",
+      "updatedBy": "Updated from Daniel"
+     }
+    },
+    {
+     "op": "merge",
+     "coll": "milestones",
+     "id": "m-tod-balance",
+     "rec": {
+      "title": "Pay the Tower of David balance",
+      "notes": "Within 7 days after the event, against an official invoice. Under the earlier terms that would be 200,000 NIS on the 250,000 NIS quote; confirm against the updated contract.",
+      "updatedAt": "2026-12-24T14:00:00.000Z",
+      "updatedBy": "Updated from Daniel"
+     }
+    },
+    {
+     "op": "merge",
+     "coll": "milestones",
+     "id": "m-tod-cancel",
+     "rec": {
+      "notes": "Under the earlier contract's terms: from 90 days before the wedding, cancelling costs 50%; from 3 Aug 2027 (30 days out) it costs the full amount, now 250,000 NIS. Confirm against the updated contract.",
+      "updatedAt": "2026-12-24T14:00:00.000Z",
+      "updatedBy": "Updated from Daniel"
+     }
+    },
+    {
+     "op": "merge",
+     "coll": "decisions",
+     "id": "d-dinner-location",
+     "rec": {
+      "status": "resolved",
+      "result": "Dinner at the Tower of David, then the party in the cave. Updated venue quote of 250,000 NIS for the whole night.",
+      "resultDate": "2026-12-24",
+      "updatedAt": "2026-12-24T14:00:00.000Z",
+      "updatedBy": "Updated from Daniel"
+     }
+    }
+   ]
   }
  ]
 }
