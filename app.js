@@ -64,6 +64,9 @@ function usd(n, c) {
 }
 const usdText = (n, c) => { const v = usd(n, c); return v == null ? '' : money(v, 'USD'); };
 const priced = c => c.estimate != null || c.expected != null || c.contracted != null;
+const isPlaceholder = c => !!c.placeholder && c.expected == null && c.contracted == null;
+const phIcon = `<svg class="ph-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.5 14.5 8 8 14.5 1.5 8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2.2 1.8"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg>`;
+const phMark = c => isPlaceholder(c) ? ` <span class="ph" title="Placeholder assumption: replace with a real quote">${phIcon}<span class="ph-label">Placeholder</span></span>` : '';
 function costCalc(c) {
   const paid = (c.payments || []).reduce((t, p) => t + (num(p.amount) || 0), 0);
   const kind = c.contracted != null ? 'contracted' : c.expected != null ? 'expected' : 'estimate';
@@ -71,7 +74,7 @@ function costCalc(c) {
   return { paid, kind, basis, balance: basis - paid };
 }
 function totals(costs = list('costs')) {
-  const t = { original: 0, forecast: 0, contracted: 0, paid: 0, remContracted: 0, missing: new Set(), unpriced: costs.filter(c => !priced(c)).length };
+  const t = { original: 0, forecast: 0, contracted: 0, paid: 0, remContracted: 0, missing: new Set(), unpriced: costs.filter(c => !priced(c)).length, placeholders: costs.filter(isPlaceholder).length };
   const add = (k, n, c) => { const v = conv(n, c); if (v == null) t.missing.add(cur(c)); else t[k] += v; };
   for (const c of costs) {
     const k = costCalc(c);
@@ -109,7 +112,7 @@ function groupByEvent(rows) {
   return [...g.entries()].sort((a, b) => rank(order, a[0]) - rank(order, b[0]) || a[0].localeCompare(b[0]));
 }
 const usdSmall = (n, R) => R === 'USD' || !n ? '' : (v => v ? `<small>About ${esc(v)}</small>` : '')(usdText(n, R));
-const unpricedNote = t => t.unpriced ? `<small>${t.unpriced} line${t.unpriced > 1 ? 's' : ''} not yet priced</small>` : '';
+const unpricedNote = t => (t.placeholders ? `<small class="ph-note">${phIcon} ${t.placeholders} line${t.placeholders > 1 ? 's are' : ' is a'} placeholder${t.placeholders > 1 ? 's' : ''}</small>` : '') + (t.unpriced ? `<small>${t.unpriced} line${t.unpriced > 1 ? 's' : ''} not yet priced</small>` : '');
 const loaded = () => COLLS.every(c => S.ready[c]) && S.ready.settings;
 const skeleton = () => `<div class="ledger" aria-busy="true" aria-label="Loading records">${'<div class="skel"></div>'.repeat(6)}</div>`;
 const empty = (text, coll, btn) => `<div class="empty"><p>${esc(text)}</p>${addBtn(coll, btn)}</div>`;
@@ -151,7 +154,7 @@ function viewOverview() {
     </div>
     <div class="stack">
       <section class="group"><div class="group-head"><h2>Cost by event</h2><a class="plain small" href="#budget">Budget</a></div>
-        ${list('costs').length ? `<ul class="ledger ledger--double">${groupByEvent(list('costs')).map(([ev, items]) => { const g = totals(items); return `<li class="row c-brief"><div class="c-main"><strong>${esc(ev)}</strong><span class="sub">${items.length} line${items.length > 1 ? 's' : ''}${g.unpriced ? `, ${g.unpriced} not yet priced` : ''}</span></div><div class="num">${money(g.forecast, R)}${R !== 'USD' && g.forecast && usdText(g.forecast, R) ? `<span class="sub">About ${esc(usdText(g.forecast, R))}</span>` : ''}</div></li>`; }).join('')}</ul>` : `<div class="empty"><p>No budget lines yet.</p></div>`}
+        ${list('costs').length ? `<ul class="ledger ledger--double">${groupByEvent(list('costs')).map(([ev, items]) => { const g = totals(items); return `<li class="row c-brief"><div class="c-main"><strong>${esc(ev)}</strong><span class="sub">${items.length} line${items.length > 1 ? 's' : ''}${g.placeholders ? `, ${g.placeholders} placeholder${g.placeholders > 1 ? 's' : ''}` : ''}${g.unpriced ? `, ${g.unpriced} not yet priced` : ''}</span></div><div class="num">${money(g.forecast, R)}${R !== 'USD' && g.forecast && usdText(g.forecast, R) ? `<span class="sub">About ${esc(usdText(g.forecast, R))}</span>` : ''}</div></li>`; }).join('')}</ul>` : `<div class="empty"><p>No budget lines yet.</p></div>`}
       </section>
       <section class="group"><div class="group-head"><h2>Payments due</h2><a class="plain small" href="#budget">Budget</a></div>
         ${dues.length ? `<ul class="ledger">${dues.map(({ c, k }) => `<li class="row c-brief"><div class="c-main">${openBtn('costs', c, c.description)}${sampleTag(c)}<span class="sub">${esc(fmtDate(c.dueDate))}${c.dueDate < now ? ', overdue' : ''}</span></div><div class="num">${money(k.balance, c.currency)}</div></li>`).join('')}</ul>` : `<div class="empty"><p>No balances have a due date yet.</p></div>`}
@@ -195,16 +198,16 @@ function viewBudget() {
     <div class="fig"><dt>Paid to date</dt><dd>${money(t.paid, R)}</dd>${usdSmall(t.paid, R)}</div>
     <div class="fig"><dt>Remaining to pay</dt><dd>${money(t.remaining, R)}</dd>${usdSmall(t.remaining, R)}</div>
   </dl>
-  <p class="assume"><span>Amounts in ${esc(R)}${R !== 'USD' ? ', with an estimated US dollar column' : ''}; ${esc(rateText)}.${st.rateNote ? ' ' + esc(st.rateNote) : ''}</span>${t.missing.size ? `<span class="over">Lines in ${esc([...t.missing].join(', '))} are left out of the totals until a rate is set.</span>` : ''}${S.canWrite ? '<button class="btn btn--quiet" type="button" data-settings>Edit assumptions</button>' : ''}</p>`;
+  ${t.placeholders ? `<p class="legend">${phIcon}<span>Placeholder: an assumed amount to show the likely total. Replace it with a real quote; saving a quote clears the mark.</span></p>` : ''}<p class="assume"><span>Amounts in ${esc(R)}${R !== 'USD' ? ', with an estimated US dollar column' : ''}; ${esc(rateText)}.${st.rateNote ? ' ' + esc(st.rateNote) : ''}</span>${t.missing.size ? `<span class="over">Lines in ${esc([...t.missing].join(', '))} are left out of the totals until a rate is set.</span>` : ''}${S.canWrite ? '<button class="btn btn--quiet" type="button" data-settings>Edit assumptions</button>' : ''}</p>`;
   if (!costs.length) return head + empty('No budget lines yet. Add an allowance or a contracted cost; vendor quotes stay out of the forecast until they are linked here.', 'costs', 'Add budget line');
   const amt = (c, k, key) => c[key] == null ? '<span class="dim">–</span>' : `<span class="${k.kind === key ? 'basis' : 'dim'}">${money(c[key], c.currency)}</span>`;
   const showUsd = R !== 'USD';
   return head + groupByEvent(costs).map(([ev, items]) => {
     const g = totals(items), gu = usdText(g.forecast, R);
-    return `<section class="group"><div class="group-head"><h2>${esc(ev)}</h2><span class="sum">Forecast ${money(g.forecast, R)}${showUsd && gu && g.forecast ? ` (about ${esc(gu)})` : ''}, paid ${money(g.paid, R)}${g.unpriced ? `, ${g.unpriced} not yet priced` : ''}</span></div>
+    return `<section class="group"><div class="group-head"><h2>${esc(ev)}</h2><span class="sum">Forecast ${money(g.forecast, R)}${showUsd && gu && g.forecast ? ` (about ${esc(gu)})` : ''}, paid ${money(g.paid, R)}${g.placeholders ? `, ${g.placeholders} placeholder${g.placeholders > 1 ? 's' : ''}` : ''}${g.unpriced ? `, ${g.unpriced} not yet priced` : ''}</span></div>
     <div class="row-head c-budget${showUsd ? ' has-usd' : ''}"><span>Item</span><span class="num">Estimate</span><span class="num">Expected</span><span class="num">Contracted</span><span class="num">Paid</span><span class="num">Balance</span>${showUsd ? '<span class="num">Forecast in USD</span>' : ''}<span>Due</span></div>
     <ul class="ledger ledger--double">${items.map(c => { const k = costCalc(c); return `<li class="row c-budget${showUsd ? ' has-usd' : ''}">
-      <div class="c-main">${openBtn('costs', c, c.description)}${k.kind === 'estimate' && priced(c) ? ' <span class="tag">Estimate</span>' : ''}${sampleTag(c)}<span class="sub">${esc([c.workstream, vendorName(c.vendorId) || 'no vendor yet'].filter(Boolean).join(', '))}</span>${attCount(c)}</div>
+      <div class="c-main">${openBtn('costs', c, c.description)}${isPlaceholder(c) ? phMark(c) : k.kind === 'estimate' && priced(c) ? ' <span class="tag">Estimate</span>' : ''}${sampleTag(c)}<span class="sub">${esc([c.workstream, vendorName(c.vendorId) || 'no vendor yet'].filter(Boolean).join(', '))}</span>${attCount(c)}</div>
       <div class="num" data-label="Estimate">${amt(c, k, 'estimate')}</div><div class="num" data-label="Expected">${amt(c, k, 'expected')}</div><div class="num" data-label="Contracted">${amt(c, k, 'contracted')}</div>
       <div class="num" data-label="Paid">${k.paid ? money(k.paid, c.currency) : '<span class="dim">–</span>'}</div><div class="num" data-label="Balance">${priced(c) ? money(k.balance, c.currency) : '<span class="dim">Not yet priced</span>'}</div>
       ${showUsd ? `<div class="num" data-label="In USD">${priced(c) && usdText(k.basis, c.currency) ? `<span class="dim">${esc(usdText(k.basis, c.currency))}</span>` : '<span class="dim">–</span>'}</div>` : ''}
@@ -337,6 +340,7 @@ function formFields(coll, r) {
     ${F.text('description', 'Description', r.description, 'required')}
     <div class="pair">${F.select('event', 'Event', opts([['', 'Choose an event'], ...new Set([...(settings().events || []), ...(r.event && !(settings().events || []).includes(r.event) ? [r.event] : [])])].map(x => Array.isArray(x) ? x : [x, x]), r.event || ''))}${F.select('workstream', 'Line item type', wsOptions(r.workstream))}</div>
     ${F.vendor(r.vendorId, 'Vendor')}
+    ${r.placeholder ? `<label class="checks small"><input type="checkbox" name="placeholder" id="f-placeholder" checked> The estimate is a placeholder assumption, not a real quote</label>` : ''}
     <div class="trio">${F.money('estimate', 'Original estimate', r.estimate)}${F.money('expected', 'Latest expected cost', r.expected)}${F.money('contracted', 'Contracted amount', r.contracted)}</div>
     <div class="pair">${F.cur(r.currency)}${F.date('dueDate', 'Payment due', r.dueDate)}</div>
     <div class="sub-block"><h3>Deposits and payments</h3><div id="pay-list"></div><div><button class="btn" type="button" data-add-pay>Add a payment</button></div></div>
@@ -409,7 +413,7 @@ function gather(form) {
   const rec = { ...base };
   delete rec.id;
   if (coll === 'vendors') Object.assign(rec, { name: g('name'), category: g('category'), status: g('status'), quote: num(g('quote')), currency: g('currency'), url: g('url'), notes: g('notes') });
-  if (coll === 'costs') Object.assign(rec, { description: g('description'), event: g('event'), workstream: g('workstream'), vendorId: g('vendorId'), estimate: num(g('estimate')), expected: num(g('expected')), contracted: num(g('contracted')), currency: g('currency'), dueDate: g('dueDate'), notes: g('notes'),
+  if (coll === 'costs') Object.assign(rec, { description: g('description'), event: g('event'), workstream: g('workstream'), vendorId: g('vendorId'), estimate: num(g('estimate')), expected: num(g('expected')), contracted: num(g('contracted')), currency: g('currency'), dueDate: g('dueDate'), notes: g('notes'), placeholder: fd.get('placeholder') === 'on' && num(g('expected')) == null && num(g('contracted')) == null,
     payments: draft.payments.filter(p => num(p.amount) != null).map(p => ({ id: p.id, date: p.date || '', amount: num(p.amount), note: p.note || '' })) });
   if (coll === 'milestones') Object.assign(rec, { title: g('title'), kind: g('kind'), workstream: g('workstream'), owner: g('owner'), due: g('due'), status: g('status'), vendorId: g('vendorId'), notes: g('notes') });
   if (coll === 'decisions') {

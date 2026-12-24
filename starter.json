@@ -2002,6 +2002,258 @@
      }
     }
    ]
+  },
+  {
+   "id": "2026-12-24-v8-placeholders",
+   "ops": [
+    {
+     "op": "merge",
+     "coll": "costs",
+     "id": "wed-party-venue",
+     "rec": {
+      "estimate": 120000,
+      "currency": "ILS",
+      "placeholder": true,
+      "notes": "Placeholder assumption, not a quote: cave rental for the party, set a little below the Tower of David's old 150,000 NIS rate for a shorter booking. Excludes VAT. Zedekiah's Cave. Contract expected from Steve.",
+      "updatedAt": "2026-12-24T14:10:00.000Z",
+      "updatedBy": "Placeholder assumptions"
+     }
+    },
+    {
+     "op": "merge",
+     "coll": "costs",
+     "id": "wed-fb-catering",
+     "rec": {
+      "estimate": 175000,
+      "currency": "ILS",
+      "placeholder": true,
+      "notes": "Placeholder assumption, not a quote: 250 guests (the Tower of David contract's figure) at about 700 NIS a head for a top kosher caterer. Excludes VAT. Fully kosher with rabbinic supervision, no in-between.",
+      "updatedAt": "2026-12-24T14:10:00.000Z",
+      "updatedBy": "Placeholder assumptions"
+     }
+    },
+    {
+     "op": "merge",
+     "coll": "costs",
+     "id": "wed-fb-wine",
+     "rec": {
+      "estimate": 45000,
+      "currency": "ILS",
+      "placeholder": true,
+      "notes": "Placeholder assumption, not a quote: 250 guests at about 180 NIS a head for wine, spirits and bar service. Excludes VAT.",
+      "updatedAt": "2026-12-24T14:10:00.000Z",
+      "updatedBy": "Placeholder assumptions"
+     }
+    },
+    {
+     "op": "merge",
+     "coll": "costs",
+     "id": "wed-staff-wait",
+     "rec": {
+      "estimate": 25000,
+      "currency": "ILS",
+      "placeholder": true,
+      "notes": "Placeholder assumption, not a quote: about 25 waiters and captains for 250 guests, roughly one per 10 guests. Excludes VAT. Event-day staffing is quoted separately by Steve under the agreement, and billable only against a quote you approve.",
+      "updatedAt": "2026-12-24T14:10:00.000Z",
+      "updatedBy": "Placeholder assumptions"
+     }
+    },
+    {
+     "op": "merge",
+     "coll": "costs",
+     "id": "wed-staff-security",
+     "rec": {
+      "estimate": 10000,
+      "currency": "ILS",
+      "placeholder": true,
+      "notes": "Placeholder assumption, not a quote: about eight guards across both venues for the evening. Excludes VAT.",
+      "updatedAt": "2026-12-24T14:10:00.000Z",
+      "updatedBy": "Placeholder assumptions"
+     }
+    },
+    {
+     "op": "merge",
+     "coll": "costs",
+     "id": "wed-hair-makeup",
+     "rec": {
+      "estimate": 15000,
+      "currency": "ILS",
+      "placeholder": true,
+      "notes": "Placeholder assumption, not a quote: bride's hair and makeup with the team staying through the party; Steve said they're coming at a special rate. Excludes VAT. Miriam Shai (makeup) and Yogev (hair). Booking deposit is a few hundred shekels, per Steve.",
+      "updatedAt": "2026-12-24T14:10:00.000Z",
+      "updatedBy": "Placeholder assumptions"
+     }
+    },
+    {
+     "op": "merge",
+     "coll": "costs",
+     "id": "wed-dj",
+     "rec": {
+      "estimate": 30000,
+      "currency": "ILS",
+      "placeholder": true,
+      "notes": "Placeholder assumption, not a quote: a top Israeli DJ for the full night. Excludes VAT. Not yet chosen.",
+      "updatedAt": "2026-12-24T14:10:00.000Z",
+      "updatedBy": "Placeholder assumptions"
+     }
+    },
+    {
+     "op": "merge",
+     "coll": "costs",
+     "id": "wed-band",
+     "rec": {
+      "estimate": 40000,
+      "currency": "ILS",
+      "placeholder": true,
+      "notes": "Placeholder assumption, not a quote: a live band for the cave. Excludes VAT. Steve suggested a band for the cave, and on 28 Oct floated a small orchestra with an electronic DJ.",
+      "updatedAt": "2026-12-24T14:10:00.000Z",
+      "updatedBy": "Placeholder assumptions"
+     }
+    },
+    {
+     "op": "merge",
+     "coll": "costs",
+     "id": "wed-design",
+     "rec": {
+      "estimate": 500000,
+      "currency": "ILS",
+      "placeholder": true,
+      "notes": "Placeholder assumption, not a quote: design, florals and custom build-out across both venues; the largest single line, and your top priority alongside the venue. Excludes VAT.",
+      "updatedAt": "2026-12-24T14:10:00.000Z",
+      "updatedBy": "Placeholder assumptions"
+     }
+    },
+    {
+     "op": "merge",
+     "coll": "costs",
+     "id": "wed-sound-light",
+     "rec": {
+      "estimate": 150000,
+      "currency": "ILS",
+      "placeholder": true,
+      "notes": "Placeholder assumption, not a quote: sound and lighting for two venues, including the video mapping Steve described. Excludes VAT.",
+      "updatedAt": "2026-12-24T14:10:00.000Z",
+      "updatedBy": "Placeholder assumptions"
+     }
+    },
+    {
+     "op": "merge",
+     "coll": "costs",
+     "id": "wed-shuttles",
+     "rec": {
+      "estimate": 20000,
+      "currency": "ILS",
+      "placeholder": true,
+      "notes": "Placeholder assumption, not a quote: about a dozen vans and buses between hotels and both venues. Excludes VAT. Vans between hotels and venues.",
+      "updatedAt": "2026-12-24T14:10:00.000Z",
+      "updatedBy": "Placeholder assumptions"
+     }
+    },
+    {
+     "op": "merge",
+     "coll": "costs",
+     "id": "shabbat-fb-dinner",
+     "rec": {
+      "estimate": 72000,
+      "currency": "ILS",
+      "placeholder": true,
+      "notes": "Placeholder assumption, not a quote: 120 guests at about 600 NIS a head. Guest count is a guess. Excludes VAT. Friday night dinner at The Norman. Confirm it can be fully kosher.",
+      "updatedAt": "2026-12-24T14:10:00.000Z",
+      "updatedBy": "Placeholder assumptions"
+     }
+    },
+    {
+     "op": "merge",
+     "coll": "costs",
+     "id": "shabbat-fb-wine",
+     "rec": {
+      "estimate": 15000,
+      "currency": "ILS",
+      "placeholder": true,
+      "notes": "Placeholder assumption, not a quote: 120 guests at about 125 NIS a head. Excludes VAT.",
+      "updatedAt": "2026-12-24T14:10:00.000Z",
+      "updatedBy": "Placeholder assumptions"
+     }
+    },
+    {
+     "op": "merge",
+     "coll": "costs",
+     "id": "shabbat-design",
+     "rec": {
+      "estimate": 30000,
+      "currency": "ILS",
+      "placeholder": true,
+      "notes": "Placeholder assumption, not a quote: tables, florals and lighting for one dinner. Excludes VAT.",
+      "updatedAt": "2026-12-24T14:10:00.000Z",
+      "updatedBy": "Placeholder assumptions"
+     }
+    },
+    {
+     "op": "merge",
+     "coll": "costs",
+     "id": "beach-venue",
+     "rec": {
+      "estimate": 25000,
+      "currency": "ILS",
+      "placeholder": true,
+      "notes": "Placeholder assumption, not a quote: private area and permits at the beach for a daytime event. Excludes VAT. Hilton Beach.",
+      "updatedAt": "2026-12-24T14:10:00.000Z",
+      "updatedBy": "Placeholder assumptions"
+     }
+    },
+    {
+     "op": "merge",
+     "coll": "costs",
+     "id": "beach-fb-food",
+     "rec": {
+      "estimate": 40000,
+      "currency": "ILS",
+      "placeholder": true,
+      "notes": "Placeholder assumption, not a quote: 150 guests at about 250 NIS a head. Guest count is a guess. Excludes VAT.",
+      "updatedAt": "2026-12-24T14:10:00.000Z",
+      "updatedBy": "Placeholder assumptions"
+     }
+    },
+    {
+     "op": "merge",
+     "coll": "costs",
+     "id": "beach-fb-drinks",
+     "rec": {
+      "estimate": 20000,
+      "currency": "ILS",
+      "placeholder": true,
+      "notes": "Placeholder assumption, not a quote: 150 guests at about 130 NIS a head. Excludes VAT.",
+      "updatedAt": "2026-12-24T14:10:00.000Z",
+      "updatedBy": "Placeholder assumptions"
+     }
+    },
+    {
+     "op": "merge",
+     "coll": "costs",
+     "id": "beach-dj",
+     "rec": {
+      "estimate": 12000,
+      "currency": "ILS",
+      "placeholder": true,
+      "notes": "Placeholder assumption, not a quote: a daytime DJ set. Excludes VAT.",
+      "updatedAt": "2026-12-24T14:10:00.000Z",
+      "updatedBy": "Placeholder assumptions"
+     }
+    },
+    {
+     "op": "merge",
+     "coll": "costs",
+     "id": "beach-setup",
+     "rec": {
+      "estimate": 50000,
+      "currency": "ILS",
+      "placeholder": true,
+      "notes": "Placeholder assumption, not a quote: shade, lounge furniture, bars and decor for the beach. Excludes VAT.",
+      "updatedAt": "2026-12-24T14:10:00.000Z",
+      "updatedBy": "Placeholder assumptions"
+     }
+    }
+   ]
   }
  ]
 }
