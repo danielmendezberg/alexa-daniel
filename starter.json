@@ -2658,6 +2658,34 @@
      }
     }
    ]
+  },
+  {
+   "id": "2026-12-25-v10-rooms-guests",
+   "ops": [
+    {
+     "op": "merge",
+     "coll": "costs",
+     "id": "norman-rooms",
+     "rec": {
+      "description": "The Norman: room block (guests pay)",
+      "expected": 0,
+      "notes": "TOTAL: 0 in the budget, because guests pay for their own rooms (Daniel, 25 Dec 2026). For reference: All 30 rooms for 4 nights would be about $161,240 at double rates. USD per room per night, breakfast included: 4 Classic at 730 (single occupancy only); 13 Deluxe at 880 single, 900 double; 3 Grand Deluxe at 980, 1,000; 2 Loft at 1,260; 4 Garden Suite at 1,550; 1 King Albert at 1,780; 1 Corner at 2,220; 1 Penthouse at 4,440; 1 Penthouse Duplex at 5,530 (up to 4 guests). Four-night minimum. 18% VAT added for Israeli passport holders. Porterage $30 a room. Third guest in suites $80 a night. DEPOSIT: one night for each penthouse at booking, non-refundable: $4,440 and $5,530, $9,970 for both. The rest of the block: not yet stated. BALANCE AND CANCELLATION: to come from the hotel once the block is confirmed. Quote valid until 25 Dec 2026. Quote: https://drive.google.com/file/d/1q4Y_nXgPQ1Dvye05U_N2OdWnqG74w8yl/view",
+      "updatedAt": "2026-12-25T21:50:00.000Z",
+      "updatedBy": "Updated from Daniel"
+     }
+    },
+    {
+     "op": "merge",
+     "coll": "decisions",
+     "id": "d-norman-rooms",
+     "rec": {
+      "decision": "The Norman: block size, and who guarantees it",
+      "options": "Guests pay for their own rooms (25 Dec 2026). Still to settle: how many rooms to hold, whether you are liable for rooms guests don't book, and whether to book either penthouse for yourselves or family. Each penthouse needs a non-refundable night at booking: $4,440 and $5,530.",
+      "updatedAt": "2026-12-25T21:50:00.000Z",
+      "updatedBy": "Updated from Daniel"
+     }
+    }
+   ]
   }
  ]
 }
