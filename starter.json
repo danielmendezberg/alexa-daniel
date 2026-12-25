@@ -2254,6 +2254,410 @@
      }
     }
    ]
+  },
+  {
+   "id": "2026-12-25-v9-venue-contracts",
+   "ops": [
+    {
+     "op": "merge",
+     "coll": "vendors",
+     "id": "tower-of-david",
+     "rec": {
+      "notes": "Two prices are open. The contract on file is 150,000 NIS for Huppa + Reception, Thursday 2 Sept 2027, 17:00 to 22:00, about 250 guests. The quote on 24 Dec was 250,000 NIS for the whole night including dinner, and there is no contract for it yet. Music until 23:00. No fireworks, smoke machines or torches; candles need approval; no drones within 200 m without police and aviation approval. Setup from 1 Sept once the previous event clears; equipment out by 6:00 the next morning, or 1,000 NIS an hour. Not signed. Contract: https://drive.google.com/file/d/1UPumu_BGxO18ewLPpE4iK_D2JHub1B0s/view",
+      "updatedAt": "2026-12-25T21:00:00.000Z",
+      "updatedBy": "Set up from venue contracts"
+     }
+    },
+    {
+     "op": "merge",
+     "coll": "costs",
+     "id": "wed-venue",
+     "rec": {
+      "description": "Tower of David: chuppah and reception",
+      "expected": 150000,
+      "currency": "ILS",
+      "dueDate": "2027-09-09",
+      "notes": "TOTAL: 150,000 NIS under the contract on file (2 Sept 2027, 17:00 to 22:00). DEPOSIT: 30,000 NIS (20%), due immediately on signing. BALANCE: 120,000 NIS within 7 days after the event, against an official invoice. CANCELLATION: 31 to 90 days before, 50% of the cost; 0 to 30 days, the entire cost. The deposit is non-refundable except for force majeure. A 2% handling fee is kept on any cancellation. The contract doesn't say whether VAT is included. Not signed or paid. The whole-night quote is on a separate line. Contract: https://drive.google.com/file/d/1UPumu_BGxO18ewLPpE4iK_D2JHub1B0s/view",
+      "updatedAt": "2026-12-25T21:00:00.000Z",
+      "updatedBy": "Set up from venue contracts"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "costs",
+     "id": "wed-venue-upgrade",
+     "rec": {
+      "estimate": null,
+      "expected": 100000,
+      "contracted": null,
+      "payments": [],
+      "dueDate": "",
+      "description": "Tower of David: whole-night upgrade (quote only)",
+      "event": "Wedding",
+      "workstream": "Venues",
+      "vendorId": "tower-of-david",
+      "currency": "ILS",
+      "notes": "The difference between the 250,000 NIS whole-night quote (24 Dec 2026, includes dinner) and the 150,000 NIS contract. No contract covers it yet. Remove this line if you stay with the 150,000 NIS contract. If the full 250,000 NIS is contracted at 20%, the deposit would be 50,000 NIS rather than 30,000.",
+      "attachments": [],
+      "updatedAt": "2026-12-25T21:00:00.000Z",
+      "updatedBy": "Set up from venue contracts"
+     }
+    },
+    {
+     "op": "merge",
+     "coll": "milestones",
+     "id": "m-tod-contract",
+     "rec": {
+      "title": "DUE NOW: Tower of David contract and 30,000 NIS wire",
+      "due": "2026-12-25",
+      "notes": "Wire 1 of 2. Not signed, not paid. The deposit is due immediately on signing. Before signing, settle whether this is the 150,000 NIS contract or the 250,000 NIS whole-night price: the contract ends at 22:00 and doesn't mention dinner. Also ask whether VAT is included. Contract: https://drive.google.com/file/d/1UPumu_BGxO18ewLPpE4iK_D2JHub1B0s/view",
+      "updatedAt": "2026-12-25T21:00:00.000Z",
+      "updatedBy": "Set up from venue contracts"
+     }
+    },
+    {
+     "op": "merge",
+     "coll": "milestones",
+     "id": "m-tod-insurance",
+     "rec": {
+      "notes": "Third-party liability of 5M NIS and employers' liability of 20M NIS, naming the museum. The contract gives two deadlines: clause 13 says within 30 days of signing, the insurance appendix says immediately on signing. Ask which applies, and confirm Steve's production insurance covers it.",
+      "updatedAt": "2026-12-25T21:00:00.000Z",
+      "updatedBy": "Set up from venue contracts"
+     }
+    },
+    {
+     "op": "merge",
+     "coll": "milestones",
+     "id": "m-tod-cancel",
+     "rec": {
+      "notes": "Contract terms: from 90 days before, cancelling costs 50% (75,000 NIS); from 3 Aug 2027 (30 days) it costs the full 150,000 NIS. Before that the 30,000 NIS deposit is lost. 2% handling fee in any case. Amounts rise if the 250,000 NIS whole-night price is contracted.",
+      "updatedAt": "2026-12-25T21:00:00.000Z",
+      "updatedBy": "Set up from venue contracts"
+     }
+    },
+    {
+     "op": "merge",
+     "coll": "milestones",
+     "id": "m-tod-balance",
+     "rec": {
+      "title": "Pay the Tower of David balance (120,000 NIS)",
+      "notes": "Within 7 days after the event, against an official invoice. Under the 150,000 NIS contract; it would be 200,000 NIS on the 250,000 NIS price at the same 20% deposit.",
+      "updatedAt": "2026-12-25T21:00:00.000Z",
+      "updatedBy": "Set up from venue contracts"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "decisions",
+     "id": "d-tod-scope",
+     "rec": {
+      "decision": "Tower of David: 150,000 NIS contract or 250,000 NIS whole night",
+      "workstream": "Venues",
+      "deadline": "2026-12-25",
+      "options": "Sign the contract on file (150,000 NIS, 17:00 to 22:00, chuppah and reception, no mention of dinner), or wait for a contract at the 250,000 NIS whole-night price that includes dinner.",
+      "recommendation": "",
+      "makers": [
+       "Daniel",
+       "Alexa"
+      ],
+      "vendorId": "tower-of-david",
+      "costId": "wed-venue",
+      "status": "open",
+      "result": "",
+      "resultDate": "",
+      "attachments": [],
+      "updatedAt": "2026-12-25T21:00:00.000Z",
+      "updatedBy": "Set up from venue contracts"
+     }
+    },
+    {
+     "op": "merge",
+     "coll": "vendors",
+     "id": "zedekiahs-cave",
+     "rec": {
+      "quote": 160000,
+      "currency": "ILS",
+      "notes": "Party venue. Agreement dated 23 Dec 2026 with East Jerusalem Development Ltd: 160,000 NIS including VAT, 2 Sept 2027, 19:00 to about 04:00, about 250 people. The contracting party is Steve Bar Productions, so Steve signs. Setup from 1 Sept 16:00; out by 3 Sept 12:00, or 5,000 NIS an hour. All power by generator. No smoke machines or effects, no cooking or gas on site. Food engineer on site throughout. Not signed. Agreement (Hebrew): https://drive.google.com/file/d/1q0ULNiEqluHOO7SiJiwzx7K677oTum9Z/view",
+      "updatedAt": "2026-12-25T21:00:00.000Z",
+      "updatedBy": "Set up from venue contracts"
+     }
+    },
+    {
+     "op": "merge",
+     "coll": "costs",
+     "id": "wed-party-venue",
+     "rec": {
+      "description": "Zedekiah's Cave: party",
+      "estimate": null,
+      "expected": 160000,
+      "currency": "ILS",
+      "placeholder": false,
+      "dueDate": "2027-08-19",
+      "notes": "TOTAL: 160,000 NIS including VAT. DEPOSIT: 40,000 NIS advance, due immediately to hold the date. BALANCE: 120,000 NIS no later than 14 days before the event (19 Aug 2027). CANCELLATION: the advance is not refunded, except in full for force majeure (war, natural disaster, national emergency or an official order preventing the event). The agreement doesn't say what is owed beyond the advance if you cancel. Not signed or paid. Agreement (Hebrew): https://drive.google.com/file/d/1q0ULNiEqluHOO7SiJiwzx7K677oTum9Z/view",
+      "updatedAt": "2026-12-25T21:00:00.000Z",
+      "updatedBy": "Set up from venue contracts"
+     }
+    },
+    {
+     "op": "merge",
+     "coll": "milestones",
+     "id": "m-cave-contract",
+     "rec": {
+      "status": "complete",
+      "notes": "Received: agreement dated 23 Dec 2026. https://drive.google.com/file/d/1q0ULNiEqluHOO7SiJiwzx7K677oTum9Z/view",
+      "updatedAt": "2026-12-25T21:00:00.000Z",
+      "updatedBy": "Set up from venue contracts"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "milestones",
+     "id": "m-cave-advance",
+     "rec": {
+      "title": "DUE NOW: Zedekiah's Cave agreement and 40,000 NIS wire",
+      "kind": "Milestone",
+      "workstream": "Venues",
+      "owner": "Daniel",
+      "due": "2026-12-25",
+      "status": "not-started",
+      "vendorId": "zedekiahs-cave",
+      "notes": "Wire 2 of 2. Not signed, not paid. Holds the date. Steve Bar Productions is the signing party, so agree with Steve who wires the money and get his signed copy. Agreement (Hebrew): https://drive.google.com/file/d/1q0ULNiEqluHOO7SiJiwzx7K677oTum9Z/view",
+      "attachments": [],
+      "updatedAt": "2026-12-25T21:00:00.000Z",
+      "updatedBy": "Set up from venue contracts"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "milestones",
+     "id": "m-cave-insurance",
+     "rec": {
+      "title": "Give the cave signed insurance certificates",
+      "kind": "Milestone",
+      "workstream": "Venues",
+      "owner": "Steve",
+      "due": "2027-08-02",
+      "status": "not-started",
+      "vendorId": "zedekiahs-cave",
+      "notes": "At least one month before the event. Without them the event can't go ahead.",
+      "attachments": [],
+      "updatedAt": "2026-12-25T21:00:00.000Z",
+      "updatedBy": "Set up from venue contracts"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "milestones",
+     "id": "m-cave-balance",
+     "rec": {
+      "title": "Pay the Zedekiah's Cave balance (120,000 NIS)",
+      "kind": "Milestone",
+      "workstream": "Venues",
+      "owner": "Daniel",
+      "due": "2027-08-19",
+      "status": "not-started",
+      "vendorId": "zedekiahs-cave",
+      "notes": "No later than 14 days before the event. Includes VAT.",
+      "attachments": [],
+      "updatedAt": "2026-12-25T21:00:00.000Z",
+      "updatedBy": "Set up from venue contracts"
+     }
+    },
+    {
+     "op": "merge",
+     "coll": "vendors",
+     "id": "the-norman",
+     "rec": {
+      "quote": 107000,
+      "currency": "ILS",
+      "notes": "Shabbat dinner: proposal of 15 Dec 2026 for Friday 3 Sept 2027 at Alena Restaurant and Pavilion, 107,000 NIS before VAT and 18% service. It was valid for 72 hours and is now subject to availability. Rooms: separate quote of 24 Dec 2026 for 30 rooms, 1 to 5 Sept, valid until 25 Dec 2026. Dinner: https://drive.google.com/file/d/1U3wLZR-cBWVN9Gqwvl2RsxZVfQpeB3T0/view Rooms: https://drive.google.com/file/d/1q4Y_nXgPQ1Dvye05U_N2OdWnqG74w8yl/view",
+      "updatedAt": "2026-12-25T21:00:00.000Z",
+      "updatedBy": "Set up from venue contracts"
+     }
+    },
+    {
+     "op": "merge",
+     "coll": "costs",
+     "id": "shabbat-fb-dinner",
+     "rec": {
+      "description": "The Norman: Shabbat dinner",
+      "estimate": null,
+      "expected": 107000,
+      "currency": "ILS",
+      "placeholder": false,
+      "dueDate": "2027-09-03",
+      "notes": "TOTAL: 107,000 NIS before VAT for 80 guests: venue 50,000, dinner 700 a guest (56,000), event manager 1,000. 18% service on the final bill is on its own line. Minimum 75 guests. DEPOSIT: 25% on signing, 26,750 NIS before VAT (31,565 with VAT). It's charged on the 'total event's value', so confirm whether that includes service. BALANCE: 50% (53,500 NIS before VAT) 30 days before, on 4 Aug 2027; the rest on the day. CANCELLATION: free with a full refund up to 30 days before; 29 to 14 days, 25%; within 14 days, 50%; within 48 hours, 100%. THE PROPOSAL HAS LAPSED: dated 15 Dec, valid 72 hours. The menu is 'dairy kosher style', not certified kosher. Not signed or paid. Proposal: https://drive.google.com/file/d/1U3wLZR-cBWVN9Gqwvl2RsxZVfQpeB3T0/view",
+      "updatedAt": "2026-12-25T21:00:00.000Z",
+      "updatedBy": "Set up from venue contracts"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "costs",
+     "id": "shabbat-service",
+     "rec": {
+      "estimate": null,
+      "expected": 19260,
+      "contracted": null,
+      "payments": [],
+      "dueDate": "2027-09-03",
+      "description": "The Norman: 18% service on dinner",
+      "event": "Shabbat dinner",
+      "workstream": "Food and beverage",
+      "vendorId": "the-norman",
+      "currency": "ILS",
+      "notes": "18% of the 107,000 NIS dinner, before VAT. Charged on the final bill, so it moves with guest numbers and any bar package.",
+      "attachments": [],
+      "updatedAt": "2026-12-25T21:00:00.000Z",
+      "updatedBy": "Set up from venue contracts"
+     }
+    },
+    {
+     "op": "merge",
+     "coll": "costs",
+     "id": "shabbat-fb-wine",
+     "rec": {
+      "notes": "Placeholder assumption, not a quote: first set for 120 guests at about 125 NIS a head. The Norman's proposal is for 80 guests and lists red and white kosher wine with the menu. Bar packages are extra per guest: Signature 245 NIS, Premium 310, Classic cocktails 175. At 80 guests that is 19,600, 24,800 or 14,000 NIS. Excludes VAT.",
+      "updatedAt": "2026-12-25T21:00:00.000Z",
+      "updatedBy": "Set up from venue contracts"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "milestones",
+     "id": "m-norman-dinner-renew",
+     "rec": {
+      "title": "DUE NOW: renew the Norman dinner proposal",
+      "kind": "Milestone",
+      "workstream": "Food and beverage",
+      "owner": "Steve",
+      "due": "2026-12-25",
+      "status": "not-started",
+      "vendorId": "the-norman",
+      "notes": "The proposal of 15 Dec was valid for 72 hours and has lapsed. Ask the hotel to reissue it, confirm the date is still free, and confirm whether the 'kosher style' menu can be certified kosher.",
+      "attachments": [],
+      "updatedAt": "2026-12-25T21:00:00.000Z",
+      "updatedBy": "Set up from venue contracts"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "milestones",
+     "id": "m-norman-dinner-deposit",
+     "rec": {
+      "title": "Sign the Norman dinner and pay the 25% deposit (26,750 NIS plus VAT)",
+      "kind": "Milestone",
+      "workstream": "Food and beverage",
+      "owner": "Daniel",
+      "due": "",
+      "status": "not-started",
+      "vendorId": "the-norman",
+      "notes": "Due on signing, once the proposal is reissued. 31,565 NIS with 18% VAT. Refundable in full up to 30 days before the dinner.",
+      "attachments": [],
+      "updatedAt": "2026-12-25T21:00:00.000Z",
+      "updatedBy": "Set up from venue contracts"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "milestones",
+     "id": "m-norman-dinner-second",
+     "rec": {
+      "title": "Norman dinner: second payment and last day to cancel free",
+      "kind": "Milestone",
+      "workstream": "Food and beverage",
+      "owner": "Daniel",
+      "due": "2027-08-04",
+      "status": "not-started",
+      "vendorId": "the-norman",
+      "notes": "50% of the total (53,500 NIS before VAT) is due 30 days before. From the next day cancelling costs 25%, within 14 days 50%, within 48 hours 100%.",
+      "attachments": [],
+      "updatedAt": "2026-12-25T21:00:00.000Z",
+      "updatedBy": "Set up from venue contracts"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "milestones",
+     "id": "m-norman-dinner-count",
+     "rec": {
+      "title": "Confirm final guest count for the Norman dinner",
+      "kind": "Milestone",
+      "workstream": "Food and beverage",
+      "owner": "Steve",
+      "due": "2027-08-31",
+      "status": "not-started",
+      "vendorId": "the-norman",
+      "notes": "No later than 72 hours before. Up to 10% either way, with a minimum of 75.",
+      "attachments": [],
+      "updatedAt": "2026-12-25T21:00:00.000Z",
+      "updatedBy": "Set up from venue contracts"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "costs",
+     "id": "norman-rooms",
+     "rec": {
+      "estimate": null,
+      "expected": null,
+      "contracted": null,
+      "payments": [],
+      "dueDate": "",
+      "description": "The Norman: room block (30 rooms, 1 to 5 Sept)",
+      "event": "All events",
+      "workstream": "Guests and travel",
+      "vendorId": "the-norman",
+      "currency": "USD",
+      "notes": "TOTAL: not set, because it depends on which rooms you take and which ones guests pay for. All 30 rooms for 4 nights would be about $161,240 at double rates. USD per room per night, breakfast included: 4 Classic at 730 (single occupancy only); 13 Deluxe at 880 single, 900 double; 3 Grand Deluxe at 980, 1,000; 2 Loft at 1,260; 4 Garden Suite at 1,550; 1 King Albert at 1,780; 1 Corner at 2,220; 1 Penthouse at 4,440; 1 Penthouse Duplex at 5,530 (up to 4 guests). Four-night minimum. 18% VAT added for Israeli passport holders. Porterage $30 a room. Third guest in suites $80 a night. DEPOSIT: one night for each penthouse at booking, non-refundable: $4,440 and $5,530, $9,970 for both. The rest of the block: not yet stated. BALANCE AND CANCELLATION: to come from the hotel once the block is confirmed. Quote valid until 25 Dec 2026. Quote: https://drive.google.com/file/d/1q4Y_nXgPQ1Dvye05U_N2OdWnqG74w8yl/view",
+      "attachments": [],
+      "updatedAt": "2026-12-25T21:00:00.000Z",
+      "updatedBy": "Set up from venue contracts"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "milestones",
+     "id": "m-norman-rooms",
+     "rec": {
+      "title": "DUE NOW: confirm or extend the Norman room quote",
+      "kind": "Milestone",
+      "workstream": "Guests and travel",
+      "owner": "Steve",
+      "due": "2026-12-25",
+      "status": "not-started",
+      "vendorId": "the-norman",
+      "notes": "The quote is valid until 25 Dec 2026 and does not hold any rooms. Ask for a written extension, plus the deposit and cancellation terms for the block. Quote: https://drive.google.com/file/d/1q4Y_nXgPQ1Dvye05U_N2OdWnqG74w8yl/view",
+      "attachments": [],
+      "updatedAt": "2026-12-25T21:00:00.000Z",
+      "updatedBy": "Set up from venue contracts"
+     }
+    },
+    {
+     "op": "set",
+     "coll": "decisions",
+     "id": "d-norman-rooms",
+     "rec": {
+      "decision": "The Norman: how many rooms, which penthouses, and who pays",
+      "workstream": "Guests and travel",
+      "deadline": "2026-12-25",
+      "options": "Up to 30 rooms, 1 to 5 Sept, four-night minimum. Each penthouse needs a non-refundable night at booking: $4,440 and $5,530.",
+      "recommendation": "",
+      "makers": [
+       "Daniel",
+       "Alexa"
+      ],
+      "vendorId": "the-norman",
+      "costId": "norman-rooms",
+      "status": "open",
+      "result": "",
+      "resultDate": "",
+      "attachments": [],
+      "updatedAt": "2026-12-25T21:00:00.000Z",
+      "updatedBy": "Set up from venue contracts"
+     }
+    }
+   ]
   }
  ]
 }
